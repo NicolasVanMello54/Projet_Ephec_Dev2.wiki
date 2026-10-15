@@ -32,12 +32,13 @@ Objectif de cette section : avoir rapidement en tête les éléments et enjeux p
 
 ## 1.1. Présentation du client / de l'entreprise
 
-- Présentation du client
-- Présentation de son contexte métier et de ses enjeux
+- Marc Delvaux, président du club TTC Les raquette du Bois
+- Club de tennis de table qui encadre des entrainement et organise des tournois
 
 ## 1.2. Présentation du projet
 
-- Problématique à solutionner : quelle est la situation actuelle, et quels problèmes pose-t-elle ?
+- Actuellement, l'organisation et le déroulement des tournois reposent sur un tableur Excel. Ce qui pose de multiples problèmes :
+Risque élevé d'erreur, manque de visibilité quant à l'attribution des tables, et organisation des poules chronophages.
 - Présentation des parties prenantes (client, prestataires, ...)
 - Présentation des grandes lignes du projet
 
