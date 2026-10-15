@@ -1,4 +1,4 @@
-# Template — Cahier des charges
+# Cahier des charges
 
 *Dans ce template, seuls les titres sont à conserver : supprimez les explications et les exemples avant d'y ajouter le contenu propre à votre projet*
 
@@ -8,9 +8,9 @@
 
 # Informations sur le document
 
-- Titre
-- Auteurs
-- Historique : dates des différentes versions, et modifications apportées à chaque version
+- Cahier des chagres - Système de gestion de tournoi de tennis de table
+- Ange, Sophie, Mateo, Nicolas
+- Historique : v0.1 brouillon
 - Date de validation par le client
 - ...
 
