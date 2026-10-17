@@ -10,7 +10,7 @@
 
 - Cahier des chagres - Système de gestion de tournoi de tennis de table
 - Ange, Sophie, Mateo, Nicolas
-- Historique : v0.1 brouil
+- Historique : v0.1 brouillon
 - Date de validation par le client
 - ...
 
