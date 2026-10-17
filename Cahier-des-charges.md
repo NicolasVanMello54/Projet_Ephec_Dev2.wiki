@@ -83,20 +83,14 @@ Les exclusions doivent avoir été validées avec le client.
 
 ## 2.4. Règles métier
 
-- **RM-01 — Taille des poules :** Une poule doit contenir 3 ou 4 joueurs. Le système doit créer un mélange de poules de 3 et de 4 si le nombre total d'inscrits ne permet pas de faire uniquement des poules de 4.
-- **RM-02 — Création des poules :** Le système trie d'abord les joueurs selon leur classement. Il les place ensuite un par un dans les poules (poule A, B, C...) puis repart dans l'autre sens (C, B, A) pour équilibrer les niveaux.
-- **RM-03 — Joueurs du même club :** Lors de la création automatique des poules, le système essaie de ne pas mettre deux joueurs du même club dans la même poule.
-- **RM-04 — Modification manuelle :** L'organisateur garde toujours le droit de modifier les poules à la main après la répartition automatique, par exemple pour séparer des joueurs d'un même club.
-- **RM-05 — Informations obligatoires :** Pour s'inscrire, un joueur doit obligatoirement fournir sa date de naissance, son club et son classement fédéral.
-- **RM-06 — Départage en cas d'égalité :** S'il y a égalité de points dans une poule, on regarde d'abord qui a gagné le match entre les joueurs concernés. S'ils sont plus de deux à égalité, le système calcule la différence de sets, puis la différence de points, et propose un tirage au sort en dernier recours.
-- **RM-07 — Passage en phase finale :** Seuls les joueurs qui terminent 1er et 2ème de leur poule sont qualifiés pour la suite du tournoi. Les autres sont éliminés.
-- **RM-08 — Taille du tableau final :** Le tableau à élimination directe doit comporter 8, 16 ou 32 places selon le nombre de qualifiés.
-- **RM-09 — Joueurs dispensés du 1er tour :** Si le tableau final n'est pas complètement rempli (par exemple 12 joueurs pour un tableau de 16), les meilleurs premiers de poules passent directement au deuxième tour sans jouer.
-- **RM-11 — Les 4 tableaux :** Le tournoi propose 4 catégories : Jeunes (moins de 15 ans), Débutants (NC à E0), Intermédiaires (D6 à D0), et Confirmés (C6 et plus).
-- **RM-12 — Ordre des classements :** Le système doit utiliser l'ordre officiel des classements belges, du plus faible au plus fort : NC, E6, E4, E2, E0, D6, D4, D2, D0, puis C6 et supérieurs.
-- **RM-13 — Score d'un match :** Un match se joue en 3 sets gagnants. Pour gagner un set, il faut arriver à 11 points avec au moins 2 points d'écart. Le système ne doit pas accepter d'enregistrer un score qui ne respecte pas cette règle.
-- **RM-14 — Limite d'inscription :** Un joueur ne peut pas s'inscrire dans plus de deux tableaux différents lors du tournoi.
-- **RM-15 — Âge minimum :** Un joueur doit avoir au moins 7 ans pour pouvoir s'inscrire au tournoi.
+Les règles métier sont les informations relatives au domaine du projet, qui devront être respectées par la solution.
+
+*Exemples :*
+
+- *RM-xx : Une période de cours dure 60 minutes.*
+- *RM-xx : Un employé a droit à 25 jours de congé par an.*
+- *RM-xx : Une réservation peut être annulée sans frais jusqu'à 24h à l'avance.*
+- *RM-xx : Les enfants de moins de 12 ans voyagent gratuitement.*
 
 Où placer une règle métier ?
 
@@ -152,6 +146,24 @@ EF-01.9 L'administrateurn n'encode aucune information concernant le matériel de
 ## F-02: Gérer l'accueil et les paiements le jour J
 * EF-02.1 L'interface affiche le statut financier de chaque joueur: "Payé" ou "Non payé"
 * EF-02.2 Le système bloque l'accès aux tables pour tout joueur marqué "Non-payé" : aucun match ne peut lui être attribué tant que sa situation financière n'est pas régularisée.
+
+##F-03: Constituer les poules du matin
+* EF-03.1 A la clôture des inscriptions, le système répartit automatiquement les joueurs validés en poules de 03 ou 04 jouer pour les matchs du matin
+* EF-03.2 La répartition s'effectue selon la méthode officielle du Serpentin, en classant les joueurs du plus fort au plus faible selon leur classement fédéral en points<;
+* EF-03.3 Le système évite que deux joueurs d'un même club se retrouvent dans la même poule
+
+##F-04 : Générer la phase finale de l'après-midi
+* EF-05.1 L'administrateur encode les scores de chaque match set par set. 
+* EF-05.2 En cas d'égalité de victoires au sein d'une poule, le système calcule automatiquement le classement sans erreur selon la logique suivante: 
+1. Egalité entre 02 joueurs: Application du resultat de leur confrontation directe
+2. Engalité entre 03 joueurs ou plus: calcul du rapport set_gagnés/set_perdus uniquement sur les matchs ayant opposé les joueurs à égalité.
+3. Egalité persistante: calcul du rapport des points gagnés sur les points perdus sur ces mêmes matchs
+4. Egalité absolue persistante: Activation d'une option de tirage au sort manuel
+* EF-05.3 Le système gère les abandons en cours de journée selon la règle: "Si le joueur a joué  moins de la moitié de ses matchs de poule, tous ses résultats sont annulés et supprimés des calculs ; s'il a joué la moitié ou plus, ses matchs restants sont marqués perdus par forfait (3-0)
+
+##F-05: Editer les documents et exporter les résultats
+* EF-06.1 L'administrateur peut imprimer en un clic l'ensemble des feuilles de match pr^tes pour le dépot sur les tables de jeu
+* EF-06.2 Le système permet de générer automatiquement un fichier écapitulatif propre et conforme aux exigences fédérales contenant les numéros de licence des deux joueurs et le score exact de chaque match, afin de supprimer la recopie manuelle de fin de tournoi.
 ### Vue d'ensemble
 
 Ce tableau reprend la liste de toutes les fonctionnalités, avec les intervenants concernés par chacune d'elle
