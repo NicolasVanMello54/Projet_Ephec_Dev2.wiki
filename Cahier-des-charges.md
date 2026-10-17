@@ -132,7 +132,20 @@ Une exigence est une condition **précise et vérifiable** que le système doit 
 ## 3.1. Exigences fonctionnelles
 
 Une fonctionnalité est un service offert à un acteur. Elle est découpée en exigences, chacune précise et testable. Les fonctionnalités et exigences font référence aux règles métier et aux données par leurs identifiants.
+## F-01: Gérer les inscriptions du tournoi
+* EF-01.1 Le président saisit manuellement les informations des joueurs reçcues par E-mail sur son ecran
+* EF-01.2 les système enregistre les informations des joueurs (nom, prénom, numéro de licence, club d'appartenance, classement fédéral en points et tableaux choisis)
+* EF-01.3 Le système controle l'age du joueur. l'age minimum pour participer au tournoi est de 07 ans. Le tableau "Jeune" est réservé aux jeunes de moins de 15 ans.
+* EF-01.4 Le système bloque toute inscription d'un majeur dans le tableau des mineurs
+* EF-01.5 Un joueur mineur peut s'inscrire dans le tableaux des "Jeunes" et "Adulte" 
+* EF-01.6 Le système limite le nombre d'engagements à un maximum de 02 tableaux par joueur
+* EF-01.7 L'administrateur prend en compte uniquement les E-mail d'inscription ayant été envoyés au plus tôt deux moins avant la date de debut du tournoi
+* EF-01.8 L'administrateur n'encode aucune donnée liée au sexe du joueur car le tournoi est 100% mixte
+EF-01.9 L'administrateurn n'encode aucune information concernant le matériel des joueurs car les joueurs viennent avec leur propre matériel et sont responsables de leurs matériels
 
+## F-02: Gérer l'accueil et les paiements le jour J
+* EF-02.1 L'interface affiche le statut financier de chaque joueur: "Payé" ou "Non payé"
+* EF-02.2 Le système bloque l'accès aux tables pour tout joueur marqué "Non-payé" : aucun match ne peut lui être attribué tant que sa situation financière n'est pas régularisée.
 ### Vue d'ensemble
 
 Ce tableau reprend la liste de toutes les fonctionnalités, avec les intervenants concernés par chacune d'elle
