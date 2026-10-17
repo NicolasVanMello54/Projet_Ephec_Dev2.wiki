@@ -38,9 +38,22 @@ Objectif de cette section : avoir rapidement en tête les éléments et enjeux p
 ## 1.2. Présentation du projet
 
 - Actuellement, l'organisation et le déroulement des tournois reposent sur un tableur Excel. Ce qui pose de multiples problèmes :
-Risque élevé d'erreur, manque de visibilité quant à l'attribution des tables, et organisation des poules chronophages.
-- Présentation des parties prenantes (client, prestataires, ...)
-- Présentation des grandes lignes du projet
+- Risque élevé d'erreur
+- manque de visibilité quant à l'attribution des tables
+- organisation des poules chronophages.
+
+#### Partie prenantes.
+
+| Partie prenante | Rôle |
+| --- | --- | 
+| TTC Les raquettes du Bois, représenté par son président | Client. Valide le cahier des charges et prononce la réception. |
+| Le comité (bénévoles / président) | Utilisateurs clés. Encodent les scores et gèrent les tables. |
+| Groupe 2TL2-7 (Etudiants) | Prestataire. Réalise l'application |
+
+#### Grandes lignes du projet. 
+Une application web déployée sur réseau local (LAN), permettant aux organisateurs de configurer et gérer les poules
+ainsi que le tableau final du tournoi. L'outil permet la saisie synchronisée des résultats depuis plusieurs postes
+en direct afin de déterminer automatiquement le vainqueur de la compétition.
 
 ## 1.3. Objectifs du projet
 
