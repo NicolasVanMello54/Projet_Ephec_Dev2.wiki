@@ -147,21 +147,21 @@ EF-01.9 L'administrateurn n'encode aucune information concernant le matériel de
 * EF-02.1 L'interface affiche le statut financier de chaque joueur: "Payé" ou "Non payé"
 * EF-02.2 Le système bloque l'accès aux tables pour tout joueur marqué "Non-payé" : aucun match ne peut lui être attribué tant que sa situation financière n'est pas régularisée.
 
-##F-03: Constituer les poules du matin
+## F-03: Constituer les poules du matin
 * EF-03.1 A la clôture des inscriptions, le système répartit automatiquement les joueurs validés en poules de 03 ou 04 jouer pour les matchs du matin
 * EF-03.2 La répartition s'effectue selon la méthode officielle du Serpentin, en classant les joueurs du plus fort au plus faible selon leur classement fédéral en points<;
 * EF-03.3 Le système évite que deux joueurs d'un même club se retrouvent dans la même poule
 
-##F-04 : Générer la phase finale de l'après-midi
+## F-04 : Générer la phase finale de l'après-midi
 * EF-05.1 L'administrateur encode les scores de chaque match set par set. 
 * EF-05.2 En cas d'égalité de victoires au sein d'une poule, le système calcule automatiquement le classement sans erreur selon la logique suivante: 
-1. Egalité entre 02 joueurs: Application du resultat de leur confrontation directe
-2. Engalité entre 03 joueurs ou plus: calcul du rapport set_gagnés/set_perdus uniquement sur les matchs ayant opposé les joueurs à égalité.
-3. Egalité persistante: calcul du rapport des points gagnés sur les points perdus sur ces mêmes matchs
-4. Egalité absolue persistante: Activation d'une option de tirage au sort manuel
+   1. Egalité entre 02 joueurs: Application du resultat de leur confrontation directe
+   2. Engalité entre 03 joueurs ou plus: calcul du rapport set_gagnés/set_perdus uniquement sur les matchs ayant opposé les joueurs à égalité.
+   3. Egalité persistante: calcul du rapport des points gagnés sur les points perdus sur ces mêmes matchs
+   4. Egalité absolue persistante: Activation d'une option de tirage au sort manuel
 * EF-05.3 Le système gère les abandons en cours de journée selon la règle: "Si le joueur a joué  moins de la moitié de ses matchs de poule, tous ses résultats sont annulés et supprimés des calculs ; s'il a joué la moitié ou plus, ses matchs restants sont marqués perdus par forfait (3-0)
 
-##F-05: Editer les documents et exporter les résultats
+## F-05: Editer les documents et exporter les résultats
 * EF-06.1 L'administrateur peut imprimer en un clic l'ensemble des feuilles de match pr^tes pour le dépot sur les tables de jeu
 * EF-06.2 Le système permet de générer automatiquement un fichier écapitulatif propre et conforme aux exigences fédérales contenant les numéros de licence des deux joueurs et le score exact de chaque match, afin de supprimer la recopie manuelle de fin de tournoi.
 ### Vue d'ensemble
