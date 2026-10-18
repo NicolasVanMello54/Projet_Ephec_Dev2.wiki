@@ -18,7 +18,7 @@
 | Fonctionnalité | F-xx | F-03 |
 | Exigence fonctionnelle | EF-xx.y (xx = numéro de la fonctionnalité) | EF-03.2 |
 | Exigence non fonctionnelle | ENF-xx | ENF-04 |
-| Critère d'acceptation | CA-xx | CA-01 |
+| Critère d'acceptation | CA-xx.y | CA-03.1 |
 
 # 1. Contexte
 
