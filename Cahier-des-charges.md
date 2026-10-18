@@ -3,7 +3,7 @@
 
 # Informations sur le document
 
-- Cahier des chagres - Système de gestion de tournoi de tennis de table
+- Cahier des charges - Système de gestion de tournoi de tennis de table
 - Ange, Sophie, Mateo, Nicolas
 - Historique : v0.1 brouillon
 - Date de validation par le client
@@ -23,7 +23,7 @@
 
 ## 1.1. Présentation du client / de l'entreprise
 
-- Marc Delvaux, président du club TTC Les raquette du Bois
+- Marc Delvaux, président du club TTC Les raquettes du Bois
 - Club de tennis de table qui encadre des entrainement et organise des tournois
 
 ## 1.2. Présentation du projet
