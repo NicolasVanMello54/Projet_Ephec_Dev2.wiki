@@ -87,10 +87,20 @@ Les règles métier sont les informations relatives au domaine du projet, qui de
 
 *Exemples :*
 
-- *RM-xx : Une période de cours dure 60 minutes.*
-- *RM-xx : Un employé a droit à 25 jours de congé par an.*
-- *RM-xx : Une réservation peut être annulée sans frais jusqu'à 24h à l'avance.*
-- *RM-xx : Les enfants de moins de 12 ans voyagent gratuitement.*
+- **RM-01 — Taille des poules :** Une poule doit contenir 3 ou 4 joueurs. Le système doit créer un mélange de poules de 3 et de 4 si le nombre total d'inscrits ne permet pas de faire uniquement des poules de 4.
+- **RM-02 — Création des poules :** Le système trie d'abord les joueurs selon leur classement. Il les place ensuite un par un dans les poules (poule A, B, C...) puis repart dans l'autre sens (C, B, A) pour équilibrer les niveaux.
+- **RM-03 — Joueurs du même club :** Lors de la création automatique des poules, le système essaie de ne pas mettre deux joueurs du même club dans la même poule.
+- **RM-04 — Modification manuelle :** L'organisateur garde toujours le droit de modifier les poules à la main après la répartition automatique, par exemple pour séparer des joueurs d'un même club.
+- **RM-05 — Informations obligatoires :** Pour s'inscrire, un joueur doit obligatoirement fournir sa date de naissance, son club et son classement fédéral.
+- **RM-06 — Départage en cas d'égalité :** S'il y a égalité de points dans une poule, on regarde d'abord qui a gagné le match entre les joueurs concernés. S'ils sont plus de deux à égalité, le système calcule la différence de sets, puis la différence de points, et propose un tirage au sort en dernier recours.
+- **RM-07 — Passage en phase finale :** Seuls les joueurs qui terminent 1er et 2ème de leur poule sont qualifiés pour la suite du tournoi. Les autres sont éliminés.
+- **RM-08 — Taille du tableau final :** Le tableau à élimination directe doit comporter 8, 16 ou 32 places selon le nombre de qualifiés.
+- **RM-09 — Joueurs dispensés du 1er tour :** Si le tableau final n'est pas complètement rempli (par exemple 12 joueurs pour un tableau de 16), les meilleurs premiers de poules passent directement au deuxième tour sans jouer.
+- **RM-11 — Les 4 tableaux :** Le tournoi propose 4 catégories : Jeunes (moins de 15 ans), Débutants (NC à E0), Intermédiaires (D6 à D0), et Confirmés (C6 et plus).
+- **RM-12 — Ordre des classements :** Le système doit utiliser l'ordre officiel des classements belges, du plus faible au plus fort : NC, E6, E4, E2, E0, D6, D4, D2, D0, puis C6 et supérieurs.
+- **RM-13 — Score d'un match :** Un match se joue en 3 sets gagnants. Pour gagner un set, il faut arriver à 11 points avec au moins 2 points d'écart. Le système ne doit pas accepter d'enregistrer un score qui ne respecte pas cette règle.
+- **RM-14 — Limite d'inscription :** Un joueur ne peut pas s'inscrire dans plus de deux tableaux différents lors du tournoi.
+- **RM-15 — Âge minimum :** Un joueur doit avoir au moins 7 ans pour pouvoir s'inscrire au tournoi.
 
 Où placer une règle métier ?
 
