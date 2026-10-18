@@ -18,6 +18,7 @@
 | Fonctionnalité | F-xx | F-03 |
 | Exigence fonctionnelle | EF-xx.y (xx = numéro de la fonctionnalité) | EF-03.2 |
 | Exigence non fonctionnelle | ENF-xx | ENF-04 |
+| Critère d'acceptation | CA-xx.y (xx = numéro de la fonctionnalité) | CA-03.1 |
 
 # 1. Contexte
 
@@ -476,21 +477,31 @@ Attention : une technologie ne figure ici que si elle est **réellement imposée
 
 # 5. Budget
 
-Quel est le budget (éventuellement en heures de travail) prévu pour ce projet ?
+Le développement est réalisé dans le cadre d'un projet étudiant. Aucun budget maximal n'a été fixé par le club. Les dépenses éventuelles devront être justifiées et approuvées par le comité. La priorité sera donnée au matériel existant afin de limiter les coûts et les abonnements.
+Charge estimée : soit environ 160 heure de travail(4 étudiant x 40 heures)
 
 # 6. Livrables et planning
 
 ## 6.1. Livrables
 
-Ce qui sera remis au client : application, code source, documentation utilisateur, package installable, ...
+ * L-01. Un outil fonctionnel de gestion du tournoi de tennis de table permettant d'encoder les scores et de calculer les classements des poules conformément à l'article 5 du règlement.
+* L-02 Des feuilles de match imprimables contenant les informations nécessaires pour le tournoi
+* L-03 Export des résultats comprenant les informations demandées par la fédération. Le format d’exportation (Excel ou CSV) sera choisi après une démonstration au client.
+* L-04 Un guide d'utilisation destiné aux bénévoles, expliquant les principales opérations à effectuer pendant le tournoi.
 
 ## 6.2. Échéances
 
-Les différentes échéances intermédiaires et finales du projet, sous forme d'un calendrier ou d'un diagramme de type Gantt.
+| Semaine | Période | Échéance |
+|---|---|---|
+| S1 | Du 19 au 23 octobre 2026 | Finalisation des besoins et des règles du tournoi |
+| S2 | Du 24 au 30 octobre 2026 | Conception de l'outil et gestion des joueurs, poules et matchs |
+| S3 | Du 31 octobre au 4 novembre 2026 | Calcul des scores et classements, création des feuilles de match |
+| S4 | Du 5 au 8 novembre 2026 | Export des résultats et tests hors connexion |
+| S5 | Du 9 au 14 novembre 2026 | Corrections, rédaction du guide et validation avec le client |
 
 ## 6.3. Retours vers le client
 
-Les moments prévus pour les démos et les échanges avec le client afin d'obtenir son feedback.
+Le client sera consulté pendant le développement afin de vérifier que l’application répond à ses besoins. Une démonstration des formats Excel et CSV sera organisée pour lui permettre de choisir le format le plus adapté. Ses remarques seront prises en compte avant la validation finale.
 
 # 7. Validation du projet
 
