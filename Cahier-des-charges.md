@@ -175,119 +175,208 @@ Les exclusions doivent avoir été validées avec le client.
 
 # 3. Exigences
 
-Une exigence est une condition **précise et vérifiable** que le système doit satisfaire. Elle répond soit à un besoin fonctionnel (ce que le système fait), soit à un autre impératif (la manière dont il fonctionne : performances, fiabilité, ...).
-
-
 ## 3.1. Exigences fonctionnelles
 
-Une fonctionnalité est un service offert à un acteur. Elle est découpée en exigences, chacune précise et testable. Les fonctionnalités et exigences font référence aux règles métier et aux données par leurs identifiants.
-## F-01: Gérer les inscriptions du tournoi
-* EF-01.1 Le président saisit manuellement les informations des joueurs reçcues par E-mail sur son ecran
-* EF-01.2 les système enregistre les informations des joueurs (nom, prénom, numéro de licence, club d'appartenance, classement fédéral en points et tableaux choisis)
-* EF-01.3 Le système controle l'age du joueur. l'age minimum pour participer au tournoi est de 07 ans. Le tableau "Jeune" est réservé aux jeunes de moins de 15 ans.
-* EF-01.4 Le système bloque toute inscription d'un majeur dans le tableau des mineurs
-* EF-01.5 Un joueur mineur peut s'inscrire dans le tableaux des "Jeunes" et "Adulte" 
-* EF-01.6 Le système limite le nombre d'engagements à un maximum de 02 tableaux par joueur
-* EF-01.7 L'administrateur prend en compte uniquement les E-mail d'inscription ayant été envoyés au plus tôt deux moins avant la date de debut du tournoi
-* EF-01.8 L'administrateur n'encode aucune donnée liée au sexe du joueur car le tournoi est 100% mixte
-EF-01.9 L'administrateurn n'encode aucune information concernant le matériel des joueurs car les joueurs viennent avec leur propre matériel et sont responsables de leurs matériels
-
-## F-02: Gérer l'accueil et les paiements le jour J
-* EF-02.1 L'interface affiche le statut financier de chaque joueur: "Payé" ou "Non payé"
-* EF-02.2 Le système bloque l'accès aux tables pour tout joueur marqué "Non-payé" : aucun match ne peut lui être attribué tant que sa situation financière n'est pas régularisée.
-
-## F-03: Constituer les poules du matin
-* EF-03.1 A la clôture des inscriptions, le système répartit automatiquement les joueurs validés en poules de 03 ou 04 jouer pour les matchs du matin
-* EF-03.2 La répartition s'effectue selon la méthode officielle du Serpentin, en classant les joueurs du plus fort au plus faible selon leur classement fédéral en points<;
-* EF-03.3 Le système évite que deux joueurs d'un même club se retrouvent dans la même poule
-
-## F-04 : Générer la phase finale de l'après-midi
-* EF-05.1 L'administrateur encode les scores de chaque match set par set. 
-* EF-05.2 En cas d'égalité de victoires au sein d'une poule, le système calcule automatiquement le classement sans erreur selon la logique suivante: 
-   1. Egalité entre 02 joueurs: Application du resultat de leur confrontation directe
-   2. Engalité entre 03 joueurs ou plus: calcul du rapport set_gagnés/set_perdus uniquement sur les matchs ayant opposé les joueurs à égalité.
-   3. Egalité persistante: calcul du rapport des points gagnés sur les points perdus sur ces mêmes matchs
-   4. Egalité absolue persistante: Activation d'une option de tirage au sort manuel
-* EF-05.3 Le système gère les abandons en cours de journée selon la règle: "Si le joueur a joué  moins de la moitié de ses matchs de poule, tous ses résultats sont annulés et supprimés des calculs ; s'il a joué la moitié ou plus, ses matchs restants sont marqués perdus par forfait (3-0)
-
-## F-05: Editer les documents et exporter les résultats
-* EF-06.1 L'administrateur peut imprimer en un clic l'ensemble des feuilles de match pr^tes pour le dépot sur les tables de jeu
-* EF-06.2 Le système permet de générer automatiquement un fichier écapitulatif propre et conforme aux exigences fédérales contenant les numéros de licence des deux joueurs et le score exact de chaque match, afin de supprimer la recopie manuelle de fin de tournoi.
-* test du push et pull ..
 ### Vue d'ensemble
 
 Ce tableau reprend la liste de toutes les fonctionnalités, avec les intervenants concernés par chacune d'elle
 
-| ID     | Fonctionnalité            | Acteur(s) | Priorité        |
-| ------ | ------------------------- | --------- | --------------- |
-| *F-01* | *Réserver un rendez-vous* | *Patient* | *Indispensable* |
-| *F-02* | *...*                     | *...*     | *...*           |
-
-Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le permet).
-
-
 ### Minimum Viable Product
 
-Le Minimum Viable Product est la première itération du projet : elle doit contenir le minimum de fonctionnalités possibles permettant d'offrir une plus-value au client.  
-Ce MVP doit permettre une première démo rapide au client et/ou aux utilisateurs afin de tester si le projet part dans la bonne direction.  Il s'agit en quelque sorte d'un prototype.  
+| ID | Fonctionnalité | Acteur(s) | Priorité |
+| :--- | :--- | :--- | :--- |
+| **F-01** | Authentification et sécurité | Président, Membres du comité (Bénévoles) | Indispensable |
+| **F-02** | Consulter le planning | Tous | Indispensable |
+| **F-03** | Réserver un terrain | Membre | Indispensable |
+| **F-04** | Gérer ses réservations | Membre | Indispensable |
+| **F-05** | Réserver pour un membre | Secrétariat | Indispensable |
+| **F-06** | Gérer les membres | Secrétariat | Indispensable |
+| **F-07** | Réserver en tant que non-membre | Non-membre | Souhaitable |
+| **F-08** | Recevoir une confirmation par e-mail | Membre | Optionnelle |
+| **F-09** | Exporter le relevé d’occupation | Comité | Souhaitable |
 
-Pour définir le MVP : Listez la ou les fonctionnalités (ID et descriptif court) qui vous paraissent les plus prioritaires en terme de "business value", tout en constituant un produit cohérent bien que minimal.  Justifiez ce choix.  
 
-### F-01 — Nom de la fonctionnalité
+Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le permet).
+## 3.1. Exigences fonctionnelles
 
-**Acteur(s) :** *...* 
+### F-01 — Authentification et Sécurité
 
-**Priorité :** *indispensable / souhaitable / optionnelle*
+**Acteur(s) :** Organisateur, Comité
 
-#### Description
-
-*Exemple : le patient doit pouvoir réserver un rendez-vous, en indiquant le jour et l'heure sélectionnés et en indiquant la raison de ce rendez-vous parmi une liste (première consultation, suivi post-opératoire, consultation de contrôle : voir RM-05). Il doit également indiquer son nom et son adresse e-mail.*
-
-#### Exigences
-
-- *EF-01.1 Le système affiche au patient les créneaux disponibles.*
-- *EF-01.2 Le système ne permet pas la réservation moins de deux heures avant le rendez-vous (RM-06).*
-- *EF-01.3 Un patient ne peut avoir qu'un seul rendez-vous à venir (RM-07).*
-- *EF-01.4 Le patient doit sélectionner un type de rendez-vous pour pouvoir valider la réservation.*
-- *EF-01.5 Le patient doit indiquer son nom et son adresse e-mail.*
-- *...*
-
-#### Critères d'acceptation
-
-Les critères d'acceptation décrivent comment on vérifiera que les exigences sont satisfaites. Ils serviront lors de la vérification du projet par le client (phase de recette). Chaque critère décrit une situation concrète et le résultat attendu.
-
-**Au minimum un critère par exigence des fonctionnalités indispensables.** Pensez aux cas limites : que se passe-t-il exactement à la frontière d'une règle ?
-
-- *EF-01.2 : L'utilisateur souhaite prendre rendez-vous en urgence, pour le jour même. Il est 10h00. Deux créneaux sont libres : un à 11h00 et un à 17h00. Seul le créneau de 17h00 est réservable par l'utilisateur.*
-- *EF-01.3 : Un patient qui a déjà un rendez-vous à venir tente d'en réserver un second : la réservation est refusée, avec un message qui lui indique son rendez-vous existant.*
-- *...*
-
-#### Données impliquées
-
-Indique les données du référentiel (section 2.5) utilisées par la fonctionnalité, et l'opération effectuée.
-
-*Exemple : la fonctionnalité F-01 *
-- *consulte l'agenda du médecin (D-03) : rendez-vous déjà encodés et indisponibilités ;*
-- *crée un rendez-vous (D-02) ;*
-- *crée ou met à jour la fiche patient (D-01) : nom et adresse e-mail.*
-
-#### Maquettes
-
-Éventuellement, maquettes des écrans d'encodage ou d'affichage. Elles illustrent le besoin ; elles n'imposent pas le design final, sauf accord explicite du client.
-
-### F-02 — Nom de la fonctionnalité
-
-**Acteur(s) :** **Priorité :**
+**Priorité :** Indispensable
 
 #### Description
 
-#### Exigences
-
-#### Critères d'acceptation
+L'accès à l'application est protégé pour sécuriser la saisie des données du tournoi. Chaque profil doit s'identifier pour accéder aux fonctionnalités qui lui sont réservées.
 
 #### Données impliquées
 
-#### Maquettes
+La fonctionnalité F-01 :
+- *consulte les Comptes Utilisateurs (D-01) :* validation des mots de passe et des rôles.
+
+#### Exigences
+
+- **EF-01.1** **L'accès au système requiert obligatoirement une authentification par mot de passe** pour chaque profil utilisateur (Organisateur, Comité).
+- **EF-01.2** Le système doit attribuer des droits d'accès et des permissions stricts en fonction du rôle de l'utilisateur connecté.
+
+#### Critères d'acceptation
+
+- **CA-01.1 (Lien EF-01.1) :** Un utilisateur remplit son mot de passe. *Résultat attendu :* L'accès est validé et les menus s'ouvrent.
+- **CA-01.2 (Lien EF-01.2) :** Un utilisateur possédant le rôle "Comité" tente d'accéder à une action exclusivement réservée à l'Organisateur (ex: modifier un score validé). *Résultat attendu :* Le système bloque l'action et affiche un refus de permission.
+
+
+
+### F-02 — Gérer les inscriptions du tournoi
+
+**Acteur(s) :** Organisateur, Administrateur
+
+**Priorité :** Indispensable
+
+#### Description
+
+Saisie et enregistrement des joueurs éligibles reçus par e-mail dans la limite des restrictions d'âge, de classement et de capacité des tableaux (maximum 2 par joueur).
+
+#### Données impliquées
+
+La fonctionnalité F-02 :
+- *crée / met à jour la fiche Joueur (D-02) :* nom, prénom, licence, date de naissance, club, classement en points ;
+- *crée l'Inscription (D-03) :* association du joueur aux Tableaux de compétition (D-04).
+
+#### Exigences
+
+- **EF-02.1** L'organisateur prend en compte uniquement les e-mails d'inscription ayant été envoyés au plus tôt deux mois avant la date de début du tournoi.
+- **EF-02.2** L'organisateur n'encode aucune donnée liée au sexe du joueur car le tournoi est 100% mixte.
+- **EF-02.3** L'organisateur n'encode aucune information concernant le matériel des joueurs car les joueurs viennent avec leur propre matériel et en sont responsables.
+- **EF-02.4** L'organisateur saisit manuellement les informations des joueurs reçues par e-mail (nom, prénom, numéro de licence, date de naissance, club et classement fédéral).
+- **EF-02.5** Le système enregistre les informations des joueurs (nom, prénom, numéro de licence, club d'appartenance, classement fédéral en points et tableaux choisis).
+- **EF-02.6** Le système contrôle l'âge du joueur. L'âge minimum pour participer au tournoi est de 07 ans. Le tableau "Jeune" est réservé aux jeunes de moins de 15 ans.
+- **EF-02.7** Le système bloque toute inscription d'un majeur dans le tableau des mineurs.
+- **EF-02.8** Un joueur mineur peut s'inscrire dans les tableaux "Jeunes" et "Adulte".
+- **EF-02.9** Le système doit proposer uniquement les tableaux pour lesquels le joueur est éligible en fonction de son âge ou de son classement.
+- **EF-02.10** Le système limite le nombre d'engagements à un maximum de 02 tableaux par joueur.
+
+#### Critères d'acceptation
+
+- **CA-02.1 (Lien EF-02.1) :** L'organisateur vérifie un e-mail reçu 2 mois et 1 jour avant le tournoi. *Résultat attendu :* L'inscription est rejetée car hors délai.
+- **CA-02.2 (Lien EF-02.6) :** Saisie d'une date de naissance donnant un âge de 6 ans. *Résultat attendu :* Le système bloque l'enregistrement (âge minimal de 7 ans non atteint).
+- **CA-02.3 (Lien EF-02.10) :** Saisie d'un 3e tableau pour un même joueur. *Résultat attendu :* Un message d'erreur bloque la validation au-delà de 2 tableaux.
+
+
+
+### F-03 — Consultation des Données du Tournoi
+
+**Acteur(s) :** Organisateur, Comité
+
+**Priorité :** Indispensable
+
+#### Description
+
+Permet de rechercher rapidement un joueur inscrit et de consulter les listes globales de participants triées par tableaux.
+
+#### Données impliquées
+
+La fonctionnalité F-03 :
+- *consulte les fiches Joueurs (D-02)* et les *Inscriptions (D-03)*.
+
+#### Exigences
+
+- **EF-03.1** L'organisateur et le Comité doivent pouvoir rechercher un joueur par son nom ou son numéro de licence et vérifier son statut.
+- **EF-03.2** L'organisateur et le Comité doivent pouvoir consulter la liste des joueurs inscrits, répartis par catégorie de tableau.
+
+#### Critères d'acceptation
+
+- **CA-03.1 (Lien EF-03.1) :** Saisie du numéro de licence "1234567" dans la barre de recherche. *Résultat attendu :* La fiche de Paul Martin s'affiche avec son statut financier et ses tableaux engagés.
+
+
+
+### F-04 — Gérer l'accueil et les paiements le jour J
+
+**Acteur(s) :** Organisateur, Comité
+
+**Priorité :** Indispensable
+
+#### Description
+
+Suivi des paiements financiers à l'arrivée des joueurs. Le système empêche le lancement des matchs pour toute personne en défaut de paiement.
+
+#### Données impliquées
+
+La fonctionnalité F-04 :
+- *consulte / met à jour le statut financier de l'Inscription (D-03) :* passage du statut à "Payé".
+
+#### Exigences
+
+- **EF-04.1** L'interface affiche le statut financier de chaque joueur : "Payé" ou "Non payé".
+- **EF-04.2** Le système bloque l'accès aux tables pour tout joueur marqué **"Non-payé"** : aucun match ne peut lui être attribué tant que sa situation financière n'est pas régularisée.
+
+#### Critères d'acceptation
+
+- **CA-04.1 (Lien EF-04.2) :** L'organisateur tente d'assigner une table à un match incluant un joueur "Non-payé". *Résultat attendu :* L'attribution est bloquée avec une alerte invitant à régulariser le paiement.
+
+
+
+### F-05 — Constituer les poules du matin
+
+**Acteur(s) :** Organisateur
+
+**Priorité :** Indispensable
+
+#### Description
+
+Répartition automatique des inscrits validés en poules selon la méthode du serpentin par rapport aux points de classement, tout en évitant la confrontation précoce de coéquipiers d'un même club.
+
+#### Données impliquées
+
+La fonctionnalité F-05 :
+- *consulte les Inscriptions (D-03)* validées d'un tableau ;
+- *crée les Poules (D-05) ;*
+- *crée les Matchs de poule (D-06)* correspondants.
+
+#### Exigences
+
+- **EF-05.1** À la clôture des inscriptions, le système répartit automatiquement les joueurs validés en poules de 03 ou 04 joueurs pour les matchs du matin.
+- **EF-05.2** L'organisateur seul doit pouvoir déplacer manuellement des joueurs d'une poule à une autre après la génération automatique.
+- **EF-05.3** La répartition s'effectue selon la méthode officielle du Serpentin, en classant les joueurs du plus fort au plus faible selon leur classement fédéral en points.
+- **EF-05.4** Le système évite que deux joueurs d'un même club se retrouvent dans la même poule.
+- **EF-05.5** Le système doit calculer en temps réel le classement interne de la poule (du 1er au 4e) en appliquant les règles de départage en cas d'égalité : 1) Confrontation directe, 2) Différence de sets, 3) Différence de points, 4) Proposition d'un tirage au sort.
+
+#### Critères d'acceptation
+
+- **CA-05.1 (Lien EF-05.4) :** Deux joueurs du club "TTC Exemple" doivent être affectés à la même poule par le serpentin théorique. *Résultat attendu :* Le système décale automatiquement le second joueur dans la poule suivante pour éviter le doublon de club.
+
+#### Maquette
+
+| Gestion des Poules | Tableau : Jeunes | **[ Générer Serpentin ]** |
+| :--- | :--- | :--- |
+| **Poule 1** | **Poule 2** | **Actions manuelles** |
+| 1. M. J. (1200 pts)  2. Martin P. (800 pts)  3. Petit R. (500 pts) | 1. Durand M. (1150 pts)  2. Gros A. (850 pts)   3. Leroi H. (400 pts) | Déplacer le joueur : ` [M. J. [v] ] `Vers la poule : ` [ Poule 2 [v] ] `**[ Transférer ]** |
+
+---
+
+### F-06 — Saisie des scores et Gestion des matchs
+
+**Acteur(s) :** Organisateur, Comité
+
+**Priorité :** Indispensable
+
+#### Description
+
+Affectation des matchs aux tables physiques, saisie des résultats set par set, calcul automatique des égalités complexes et traitement des forfaits ou abandons.
+
+#### Données impliquées
+
+La fonctionnalité F-06 :
+- *consulte / met à jour les Matchs (D-06) :* scores par set, vainqueur ;
+- *met à jour le Classement de Poule (D-05)*.
+
+#### Exigences
+
+- **EF-06.1** L'organisateur et le Comité assignent un match disponible à un numéro de table de jeu.
+- **EF-06.2** L'organisateur et le Comité encodent les scores de chaque match set par set. Le système doit valider que le set se joue en 11 points avec 2 points d'écart, et qu'un match s'arrête dès qu'un joueur atteint 3 sets gagnants.
+- **EF-06.3** En cas d'égalité de victoires au sein d'une poule, le système calcule automatiquement le classement sans erreur selon la logique spécifiée (1. Confrontation directe, 2. Rapport sets, 3. Rapport points, 4. Tirage au sort).
+
+
+
 
 ## 3.2. Exigences non fonctionnelles
 
