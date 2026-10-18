@@ -79,27 +79,37 @@ Excel.
 
 ## 2.3. Périmètre
 
-Ce qui est inclus, et ce qui est explicitement exclu. Cet élément est important à préciser afin d'éviter les dérives de périmètre et les débordements de budget !
+**Inclus:** Intégration direct du fichier Excel tenu par l'organisateur pour charger l'ensemble des joueurs sans double saisie, génération automatique des poules et possibilités d'ajustement par l'organisateur, génération automatique du tableau à élimination directe, Impression des feuilles de match pour les tables et génération du rapport récapitulatif des résultats pour la fédération en fin de tournoi. 
 
-Les exclusions doivent avoir été validées avec le client.
+**Exclus:** (Validé avec M. Delvaux le 18\10 )
 
+- le paiement d'inscription des joueurs se fera uniquement à l'accueil, par carte ou espece
+- L'inscription en ligne par les joueurs(Portail web)
+- La dépendance à une connexion Internet
+- La gestion de la vie du club (cotisations annuelles, entraînements, buvette)
+- Application mobile ou espace de consultation pour les joueurs
 ## 2.4. Règles métier
 
 
-- **RM-01 — Taille des poules :** Une poule doit contenir 3 ou 4 joueurs. Le système doit créer un mélange de poules de 3 et de 4 si le nombre total d'inscrits ne permet pas de faire uniquement des poules de 4.
-- **RM-02 — Création des poules :** Le système trie d'abord les joueurs selon leur classement. Il les place ensuite un par un dans les poules (poule A, B, C...) puis repart dans l'autre sens (C, B, A) pour équilibrer les niveaux.
-- **RM-03 — Joueurs du même club :** Lors de la création automatique des poules, le système essaie de ne pas mettre deux joueurs du même club dans la même poule.
-- **RM-04 — Modification manuelle :** L'organisateur garde toujours le droit de modifier les poules à la main après la répartition automatique, par exemple pour séparer des joueurs d'un même club.
-- **RM-05 — Informations obligatoires :** Pour s'inscrire, un joueur doit obligatoirement fournir son nom, le numéro de licence, sa date de naissance, son club et son classement fédéral.
-- **RM-06 — Départage en cas d'égalité :** S'il y a égalité de points dans une poule, on regarde d'abord qui a gagné le match entre les joueurs concernés. S'ils sont plus de deux à égalité, le système calcule la différence de sets, puis la différence de points, et propose un tirage au sort en dernier recours.
-- **RM-07 — Passage en phase finale :** Seuls les joueurs qui terminent 1er et 2ème de leur poule sont qualifiés pour la suite du tournoi. Les autres sont éliminés.
-- **RM-08 — Taille du tableau final :** Le tableau à élimination directe doit comporter 8, 16 ou 32 places selon le nombre de qualifiés.
-- **RM-09 — Joueurs dispensés du 1er tour :** Si le tableau final n'est pas complètement rempli (par exemple 12 joueurs pour un tableau de 16), les meilleurs premiers de poules passent directement au deuxième tour sans jouer.
-- **RM-11 — Les 4 tableaux :** Le tournoi propose 4 catégories : Jeunes (moins de 15 ans), Débutants (NC à E0), Intermédiaires (D6 à D0), et Confirmés (C6 et plus).
-- **RM-12 — Ordre des classements :** Le système doit utiliser l'ordre officiel des classements belges, du plus faible au plus fort : NC, E6, E4, E2, E0, D6, D4, D2, D0, puis C6 et supérieurs.
-- **RM-13 — Score d'un match :** Un match se joue en 3 sets gagnants. Pour gagner un set, il faut arriver à 11 points avec au moins 2 points d'écart. Le système ne doit pas accepter d'enregistrer un score qui ne respecte pas cette règle.
-- **RM-14 — Limite d'inscription :** Un joueur ne peut pas s'inscrire dans plus de deux tableaux différents lors du tournoi.
-- **RM-15 — Âge minimum :** Un joueur doit avoir au moins 7 ans pour pouvoir s'inscrire au tournoi.
+
+- **RM-01 - Taille des poules :** Une poule doit contenir 3 ou 4 joueurs. Si le nombre total d'inscrits ne tombe pas juste pour faire des poules de 4, on fait un mélange de poules de 3 et de 4.
+- **RM-02 - Création des poules :** Les joueurs sont triés selon leur classement puis placés en serpentin dans les poules (A, B, C... puis C, B, A) pour équilibrer les niveaux.
+- **RM-03 - Joueurs du même club :** Lors de la création automatique des poules, on évite autant que possible de mettre deux joueurs du même club dans la même poule.
+- **RM-04 - Modification manuelle :** L'organisateur peut toujours modifier les poules à la main après la répartition automatique (par exemple pour séparer deux joueurs d'un même club ou rééquilibrer une poule).
+- **RM-05 - Informations obligatoires :** Pour inscrire un joueur, il faut obligatoirement son nom, son prénom, sa date de naissance, son club, son numéro de licence et son classement fédéral.
+- **RM-06 - Départage en cas d'égalité :** Si 2 joueurs sont à égalité de victoires en poule, on regarde qui a gagné le match entre eux. S'ils sont 3 ou plus à égalité, on calcule d'abord le rapport de sets (gagnés / perdus), puis le rapport de points (gagnés / perdus) uniquement sur les matchs entre eux, et enfin on fait un tirage au sort.
+- **RM-07 - Passage en phase finale :** Seuls les 2 premiers de chaque poule sont qualifiés pour la suite du tournoi. Les autres sont éliminés.
+- **RM-08 - Taille du tableau final :** Le tableau à élimination directe fait 8, 16 ou 32 places selon le nombre de joueurs qualifiés.
+- **RM-09 - Joueurs exemptés du 1er tour :** Si le tableau final n'est pas complet (par exemple 12 joueurs pour un tableau de 16), les meilleurs premiers de poule passent directement au deuxième tour sans jouer.
+- **RM-10 - Séparation des joueurs d'une même poule :** Le 1er et le 2e d'une même poule sont placés dans des moitiés opposées du tableau final pour ne pas pouvoir se rejouer avant la finale.
+- **RM-11 - Les 4 tableaux :** Le tournoi propose 4 catégories : Jeunes (moins de 15 ans), Débutants (NC à E0), Intermédiaires (D6 à D0) et Confirmés (C6 et plus).
+- **RM-12 - Ordre des classements :** Le classement officiel va du plus faible au plus fort : NC, E6, E4, E2, E0, D6, D4, D2, D0, puis C6 et au-dessus.
+- **RM-13 - Score d'un match :** Un match se joue en 3 sets gagnants. Un set se gagne à 11 points avec au moins 2 points d'écart.
+- **RM-14 - Limite d'inscription :** Un joueur peut s'inscrire dans 2 tableaux maximum lors du tournoi.
+- **RM-15 - Âge minimum :** Un joueur doit avoir au moins 7 ans pour participer au tournoi.
+- **RM-16 - Abandon en cours de poule :** Si un joueur abandonne en ayant joué moins de la moitié de ses matchs de poule, tous ses résultats sont annulés. S'il a joué la moitié ou plus de ses matchs, on garde ses résultats précédents et ses matchs restants sont comptés perdus par forfait (3-0, 11-0 à chaque set).
+- **RM-17 - Paiement et absence le matin :** Chaque joueur doit payer 8 € par tableau à l'accueil en arrivant. S'il est absent ou n'a pas payé avant le début du tournoi, il est retiré de la liste avant de lancer les poules.
+- **RM-18 - Inscription des jeunes :** Un jeune de moins de 15 ans peut s'inscrire dans le tableau Jeunes et dans le tableau adulte qui correspond à son classement (maximum 2 tableaux au total). Un joueur de 15 ans ou plus ne peut pas s'inscrire en Jeunes.
 
 
 ## 2.5. Données
