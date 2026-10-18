@@ -196,17 +196,17 @@ Ce tableau reprend la liste de toutes les fonctionnalités, avec les intervenant
 | ID | Fonctionnalité | Acteur(s) | Priorité |
 | :--- | :--- | :--- | :--- |
 | **F-01** | Authentification et sécurité | Président, Membres du comité (Bénévoles) | Indispensable |
-| **F-02** | Consulter le planning | Tous | Indispensable |
-| **F-03** | Réserver un terrain | Membre | Indispensable |
-| **F-04** | Gérer ses réservations | Membre | Indispensable |
-| **F-05** | Réserver pour un membre | Secrétariat | Indispensable |
-| **F-06** | Gérer les membres | Secrétariat | Indispensable |
-| **F-07** | Réserver en tant que non-membre | Non-membre | Souhaitable |
-| **F-08** | Recevoir une confirmation par e-mail | Membre | Optionnelle |
-| **F-09** | Exporter le relevé d’occupation | Comité | Souhaitable |
+| **F-02** | Gérer les inscriptions du tournoi | Tous | Indispensable |
+| **F-03** | Consulter les données du tournoi | Tous | Indispensable |
+| **F-04** | Gérer l'accueil et les paiements le jour J | Tous | Indispensable |
+| **F-05** | Consitituer les poules du matin | Organisateur | Souhaitable |
+| **F-06** |  Saisie des scores et Gestion des matchs | Tous | Optionnelle |
+| **F-07** |  Générer la phase finale de l'après-midi | Système | Insdispensable |
+| **F-08** | Éditer les documents et exporter les résultats | Tous | Souhaitable |
 
 
 Priorités : **indispensable**, **souhaitable**, **optionnelle** (si le temps le permet).
+
 ## 3.1. Exigences fonctionnelles
 
 ### F-01 — Authentification et Sécurité
