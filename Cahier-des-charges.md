@@ -354,14 +354,7 @@ La fonctionnalité F-05 :
 
 - **CA-05.1 (Lien EF-05.4) :** Deux joueurs du club "TTC Exemple" doivent être affectés à la même poule par le serpentin théorique. *Résultat attendu :* Le système décale automatiquement le second joueur dans la poule suivante pour éviter le doublon de club.
 
-#### Maquette
 
-| Gestion des Poules | Tableau : Jeunes | **[ Générer Serpentin ]** |
-| :--- | :--- | :--- |
-| **Poule 1** | **Poule 2** | **Actions manuelles** |
-| 1. M. J. (1200 pts)  2. Martin P. (800 pts)  3. Petit R. (500 pts) | 1. Durand M. (1150 pts)  2. Gros A. (850 pts)   3. Leroi H. (400 pts) | Déplacer le joueur : ` [M. J. [v] ] `Vers la poule : ` [ Poule 2 [v] ] `**[ Transférer ]** |
-
----
 
 ### F-06 — Saisie des scores et Gestion des matchs
 
