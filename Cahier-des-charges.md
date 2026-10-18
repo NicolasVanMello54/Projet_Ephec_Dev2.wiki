@@ -376,8 +376,71 @@ La fonctionnalité F-06 :
 
 - **EF-06.1** L'organisateur et le Comité assignent un match disponible à un numéro de table de jeu.
 - **EF-06.2** L'organisateur et le Comité encodent les scores de chaque match set par set. Le système doit valider que le set se joue en 11 points avec 2 points d'écart, et qu'un match s'arrête dès qu'un joueur atteint 3 sets gagnants.
-- **EF-06.3** En cas d'égalité de victoires au sein d'une poule, le système calcule automatiquement le classement sans erreur selon la logique spécifiée (1. Confrontation directe, 2. Rapport sets, 3. Rapport points, 4. Tirage au sort).
+- **EF-06.3** En cas d'égalité de victoires au sein d'une poule, le système calcule automatiquement le classement sans erreur selon la logique suivante :
+  1. **Égalité entre 02 joueurs** : Application du résultat de leur confrontation directe.
+  2. **Égalité entre 03 joueurs ou plus** : Calcul du rapport sets gagnés / sets perdus uniquement sur les matchs ayant opposé les joueurs à égalité.
+  3. **Égalité persistante** : Calcul du rapport des points gagnés sur les points perdus sur ces mêmes matchs.
+  4. **Égalité absolue persistante** : Activation d'une option de tirage au sort manuel.
+- **EF-06.4** L'organisateur seul est autorisé à modifier ou corriger le score d'un match enregistré comme "Terminé" en cas d'erreur de saisie.
+- **EF-06.5** Un joueur absent temps réglementaire (ex: cinq minutes après le deuxième appel) est déclaré forfait : match perdu 3-0, 11-0 à chaque set.
+- **EF-06.6** Le système gère les abandons en cours de journée selon la règle suivante : si le joueur a joué moins de la moitié de ses matchs de poule, tous ses résultats sont annulés et supprimés des calculs ; s'il a joué la moitié ou plus, ses matchs restants sont marqués perdus par forfait (3-0).
 
+#### Critères d'acceptation
+
+- **CA-06.1 (Lien EF-06.2) :** Saisie d'un score de set à `11-10`. *Résultat attendu :* Le système refuse le score car l'écart de 2 points n'est pas respecté.
+- **CA-06.2 (Lien EF-06.4) :** Un utilisateur "Comité" tente d'éditer un match déjà validé en état "Terminé". *Résultat attendu :* Les champs de saisie sont verrouillés. Seul le profil "Organisateur" y a accès.
+
+
+### F-07 — Générer la phase finale de l'après-midi
+
+**Système (Automatique)**
+
+**Priorité :** Indispensable
+
+#### Description
+
+Génération automatique du tableau à élimination directe (arbre de tournoi) à la fin des poules, avec placement prioritaire et qualification d'office (bye) pour les meilleurs premiers si l'arbre n'est pas plein.
+
+#### Données impliquées
+
+La fonctionnalité F-07 :
+- *consulte les Classements de Poules (D-05) ;*
+- *crée l'Arbre Phase Finale (D-08) et ses Matchs (D-06)* à élimination directe.
+
+#### Exigences
+
+- **EF-07.1** Dès la clôture de toutes les poules d'une catégorie, le système doit générer automatiquement l'arbre à élimination directe à la taille réglementaire (8, 16 ou 32 places).
+- **EF-07.2** Si l'arbre final n'est pas complet, le système doit automatiquement qualifier pour le 2ème tour (sans jouer) les meilleurs premiers de poule.
+- **EF-07.3** Le système doit faire progresser automatiquement les vainqueurs des matchs au tour suivant (1/16, 1/8, 1/4, 1/2, Finale) jusqu'à la désignation du vainqueur final du tableau.
+
+#### Critères d'acceptation
+
+- **CA-07.1 (Lien EF-07.2) :** Génération d'un tableau à 16 places avec seulement 12 qualifiés issus des poules. *Résultat attendu :* Les 4 meilleurs premiers de poule sont placés directement au second tour (mention "BYE" pour leur premier match).
+
+
+### F-08 — Éditer les documents et exporter les résultats
+
+**Acteur(s) :** Organisateur, Comité
+
+**Priorité :** Indispensable
+
+#### Description
+
+Impression instantanée de la liasse des feuilles de match physiques pour les tables de jeu, et exportation finale des résultats dans un fichier normé pour transmission à la fédération.
+
+#### Données impliquées
+
+La fonctionnalité F-08 :
+- *consulte les Matchs (D-06), Joueurs (D-02) et Tableaux (D-04)* pour compiler les documents d'impression et générer le fichier d'export.
+
+#### Exigences
+
+- **EF-08.1** Les acteurs peuvent imprimer en un clic l'ensemble des feuilles de match prêtes pour le dépôt sur les tables de jeu.
+- **EF-08.2** Le système permet de générer automatiquement un fichier récapitulatif propre et conforme aux exigences fédérales contenant les numéros de licence des deux joueurs et le score exact de chaque match, afin de supprimer la recopie manuelle de fin de tournoi.
+
+#### Critères d'acceptation
+
+- **CA-08.1 (Lien EF-08.2) :** Les acteurs cliquent sur "Exporter les résultats fédéraux". *Résultat attendu :* Le système télécharge instantanément un fichier structuré contenant toutes les paires de licences et leurs scores correspondants sans erreur.
 
 
 
