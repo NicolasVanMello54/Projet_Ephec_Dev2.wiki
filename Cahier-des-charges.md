@@ -1,10 +1,5 @@
 # Cahier des charges
 
-*Dans ce template, seuls les titres sont à conserver : supprimez les explications et les exemples avant d'y ajouter le contenu propre à votre projet*
-
-*Bien que divers exemples dans différents domaines sont présentés dans ce document, l'exemple principal utilisé concerne un système de prise de rendez-vous dans un cabinet médical.*  
-
-*Ce template a été rédigé le 27/09/2026 par V. Van den Schrieck dans sa version initiale, et corrigé/amélioré par interaction avec l'outil IA Claude Opus 5.5. (Moyen) le même jour (détection des incohérences et typos + diverses suggestions dont l'usage d'une convention d'identification)
 
 # Informations sur le document
 
@@ -16,8 +11,6 @@
 
 ## Conventions d'identification
 
-Chaque élément du cahier des charges reçoit un identifiant unique. Ces identifiants permettent d'y faire référence partout : dans le document lui-même, dans les diagrammes UML, les tests, les issues GitHub et lors de la recette.
-
 | Élément | Format | Exemple |
 | --- | --- | --- |
 | Règle métier | RM-xx | RM-01 |
@@ -27,8 +20,6 @@ Chaque élément du cahier des charges reçoit un identifiant unique. Ces identi
 | Exigence non fonctionnelle | ENF-xx | ENF-04 |
 
 # 1. Contexte
-
-Objectif de cette section : avoir rapidement en tête les éléments et enjeux principaux permettant de comprendre le reste du document.
 
 ## 1.1. Présentation du client / de l'entreprise
 
@@ -94,15 +85,12 @@ Les exclusions doivent avoir été validées avec le client.
 
 ## 2.4. Règles métier
 
-Les règles métier sont les informations relatives au domaine du projet, qui devront être respectées par la solution.
-
-*Exemples :*
 
 - **RM-01 — Taille des poules :** Une poule doit contenir 3 ou 4 joueurs. Le système doit créer un mélange de poules de 3 et de 4 si le nombre total d'inscrits ne permet pas de faire uniquement des poules de 4.
 - **RM-02 — Création des poules :** Le système trie d'abord les joueurs selon leur classement. Il les place ensuite un par un dans les poules (poule A, B, C...) puis repart dans l'autre sens (C, B, A) pour équilibrer les niveaux.
 - **RM-03 — Joueurs du même club :** Lors de la création automatique des poules, le système essaie de ne pas mettre deux joueurs du même club dans la même poule.
 - **RM-04 — Modification manuelle :** L'organisateur garde toujours le droit de modifier les poules à la main après la répartition automatique, par exemple pour séparer des joueurs d'un même club.
-- **RM-05 — Informations obligatoires :** Pour s'inscrire, un joueur doit obligatoirement fournir sa date de naissance, son club et son classement fédéral.
+- **RM-05 — Informations obligatoires :** Pour s'inscrire, un joueur doit obligatoirement fournir son nom, le numéro de licence, sa date de naissance, son club et son classement fédéral.
 - **RM-06 — Départage en cas d'égalité :** S'il y a égalité de points dans une poule, on regarde d'abord qui a gagné le match entre les joueurs concernés. S'ils sont plus de deux à égalité, le système calcule la différence de sets, puis la différence de points, et propose un tirage au sort en dernier recours.
 - **RM-07 — Passage en phase finale :** Seuls les joueurs qui terminent 1er et 2ème de leur poule sont qualifiés pour la suite du tournoi. Les autres sont éliminés.
 - **RM-08 — Taille du tableau final :** Le tableau à élimination directe doit comporter 8, 16 ou 32 places selon le nombre de qualifiés.
@@ -113,37 +101,77 @@ Les règles métier sont les informations relatives au domaine du projet, qui de
 - **RM-14 — Limite d'inscription :** Un joueur ne peut pas s'inscrire dans plus de deux tableaux différents lors du tournoi.
 - **RM-15 — Âge minimum :** Un joueur doit avoir au moins 7 ans pour pouvoir s'inscrire au tournoi.
 
-Où placer une règle métier ?
-
-- Si elle concerne **plusieurs fonctionnalités**, elle est décrite ici, avec un identifiant, et les exigences y font référence.
-- Si elle ne concerne **qu'une seule fonctionnalité**, elle peut être décrite directement dans les exigences de cette fonctionnalité.
-
-Une règle ne doit jamais être décrite à deux endroits.
 
 ## 2.5. Données
 
-Cette section est le référentiel des informations gérées par le système. Chaque donnée est décrite **une seule fois** ici ; les fonctionnalités y font ensuite référence.
 
-On décrit les informations telles que le client les voit, pas leur stockage technique : pas de tables, de types SQL ni de choix de base de données (cela relève de la conception).
+**D-01 Joueur**  
+* **Contenu :** Nom, prénom, date de naissance, club d'appartenance, classement fédéral (en points et lettre), numéro de licence (identifiant unique officiel), tableau(x) choisi(s) (1 ou 2 maximum, voir RM-14), statut de paiement (Payé / Non payé, voir EF-02.1), statut de présence/tournoi (Inscrit, Présent, Forfait).  
+* **Volume :** Environ 80 à 120 joueurs par édition du tournoi.  
+* **Origine :** Saisie manuelle par l'organisateur à partir des e-mails et appels téléphoniques reçus.  
+* **Conservation et confidentialité :** Conservé pendant la durée du tournoi et jusqu'à l'export des résultats officiels pour la fédération (EF-06.2). Données accessibles uniquement aux membres du comité à la table de marque.
 
-Pour chaque donnée, préciser :
+ | Opération | Acteur | Fonctionnalité |
+ | :--- | :--- | :--- |
+ | **Inscrire** | Organisateur | F-01 |
+ | **Modifier les informations** (correction de nom, changement de tableau) | Organisateur | F-01 | | **Désinscrire** (annulation de l'inscription avant le tournoi) | Organisateur | F-01 |
+ | **Valider le paiement et l'accueil** (passage au statut « Payé ») | Organisateur | F-02 |
+ | **Consulter** (recherche d'un joueur, vérification du statut) | Organisateur, Encodeur | F-01, F-02, F-03, F-04 |
+ | **Déclarer forfait / abandon** (en cours de tournoi, voir EF-05.3) | Organisateur | F-04 |
+ 
+ 
+ **D-02 Tableau (Catégorie)**  
+* **Contenu :** Nom de la catégorie (Jeunes, Débutants, Intermédiaires, Confirmés), conditions d'éligibilité (âge < 15 ans ou fourchette de classements NC à C6+), montant de l'inscription (8 €), liste des joueurs inscrits.  
+* **Volume :** Exactement 4 tableaux pour le tournoi.  
+* **Origine :** Configuration initiale du tournoi (règlement officiel).  
+* **Conservation et confidentialité :** Permanent pour la configuration du tournoi. Données publiques.
 
-- son contenu (les informations qui la composent) et les règles qui s'y appliquent (unicité, champs facultatifs, formats) ;
-- les volumes attendus ;
-- son origine : saisie dans le système, ou reprise de données existantes (ex : un fichier Excel du client à importer) ;
-- sa durée de conservation et son niveau de confidentialité ;
-- les opérations permises : quel acteur, par quelle fonctionnalité. Nommez les opérations en termes métier : on *annule* une réservation, on *désactive* un compte, on *anonymise* des données personnelles... plutôt que de les « supprimer ».
+| Opération | Acteur | Fonctionnalité |
+| :--- | :--- | :--- |
+| **Consulter les inscriptions par tableau** | Organisateur, Encodeur | F-01, F-02 |
+| **Clôturer les inscriptions du tableau** | Organisateur | F-03 |
 
-*Exemple :*
+**D-03 Poule**  
+* **Contenu :** Identifiant (ex. Poule A, Poule B...), tableau de rattachement (D-02), liste des 3 ou 4 joueurs assignés (D-01), classement interne calculé (1er, 2e, 3e, 4e avec victoires, sets gagnés/perdus, points marqués/concédés).  
+* **Volume :** Environ 25 à 30 poules au total sur les 4 tableaux.  
+* **Origine :** Génération automatique par l'algorithme du serpentin (RM-02), puis ajustements manuels par l'organisateur (RM-04).  
+* **Conservation et confidentialité :** Conservé durant le tournoi. Consultable par le comité.
 
-> ***D-02 Rendez-vous*** *Contenu : date, heure, type de rendez-vous (voir RM-05),patient  concerné (D-01).* *Volume : environ 30 rendez-vous par jour.* *Conservation : 5 ans (obligation légale du cabinet médical).*
-> 
-> | *Opération* | *Acteur* | *Fonctionnalité* |
-> | --- | --- | --- |
-> | *Créer* | *Patient, secrétariat* | *F-01, F-04* |
-> | *Consulter* | *Patient (ses rendez-vous), médecin, secrétariat* | *F-02, F-03* |
-> | *Annuler* | *Patient (jusqu'à 24h avant), secrétariat* | *F-02, F-04* |
-> | *Modifier* | *— (on annule puis on reprend un rendez-vous)* | *—* |
+| Opération | Acteur | Fonctionnalité |
+| :--- | :--- | :--- |
+| **Générer automatiquement** (répartition en serpentin) | Organisateur | F-03 |
+| **Ajuster manuellement** (déplacer un joueur pour éviter un même club) | Organisateur | F-03 |
+| **Consulter l'état et le classement de la poule** | Organisateur, Encodeur | F-03, F-04 |
+| **Valider / Clôturer la poule** (figer les 2 qualifiés pour l'après-midi) | Organisateur | F-04 |
+
+**D-04 Match (Rencontre)**  
+* **Contenu :** Identifiant du match, phase (Poule ou Élimination directe), joueur 1 (D-01), joueur 2 (D-01), scores set par set (ex. 11-9, 8-11...), vainqueur désigné (dès 3 sets gagnés, RM-13), statut du match (À jouer, En cours, Terminé, Forfait/Abandon).  
+* **Volume :** Entre 150 et 200 matchs sur toute la journée.  
+* **Origine :** Généré automatiquement lors de la création des poules et de l'arbre final ; scores saisis en direct à la table de marque.  
+* **Conservation et confidentialité :** Conservé pendant le tournoi et archivé pour le rapport fédéral (F-05).
+
+| Opération | Acteur | Fonctionnalité |
+| :--- | :--- | :--- |
+| **Programmer / Affecter à une table** | Organisateur, Encodeur | F-03, F-04 |
+| **Encoder le score d'un match** (set par set) | Organisateur, Encodeur | F-04 |
+| **Corriger un score erroné** | Organisateur | F-04 |
+| **Déclarer une victoire par forfait** (3-0, voir EF-05.3) | Organisateur | F-04 |
+| **Consulter le résultat d'un match** | Organisateur, Encodeur | F-03, F-04, F-05 |
+
+**D-05 Tableau final (Arbre à élimination directe)**  
+* **Contenu :** Catégorie associée (D-02), taille du tableau (8, 16 ou 32 places, RM-08), liste des qualifiés (1ers et 2es de poule), têtes de série et exemptés de premier tour (RM-09), liste ordonnée des tours (1/16, 1/8, 1/4, 1/2, Finale), vainqueur final.  
+* **Volume :** 4 arbres (un par catégorie de tableau).  
+* **Origine :** Généré automatiquement à la clôture des poules selon les règles de placement (RM-10 : 1er et 2e d'une même poule dans des moitiés opposées).  
+* **Conservation et confidentialité :** Conservé jusqu'à la clôture du tournoi et la remise des prix.
+
+| Opération | Acteur | Fonctionnalité |
+| :--- | :--- | :--- |
+| **Générer l'arbre final** (placement des qualifiés et exemptions) | Organisateur | F-04 |
+| **Consulter la progression de l'arbre** | Organisateur, Encodeur | F-04, F-05 |
+| **Désigner le vainqueur du tournoi** | Organisateur | F-04 |
+
+
+
 
 # 3. Exigences
 
