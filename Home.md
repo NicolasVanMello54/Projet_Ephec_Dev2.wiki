@@ -11,3 +11,8 @@ Cahier des charges pour le  club TTC Les raquette du Bois.
 
 - Nicolas
 
+## Charte d'utilisation IA ##
+Dans le cadre de ce projet, l'IA a été utilisée de manière ponctuelle comme outil d'assistance pour la relecture orthographique et structurelle et la mise en Markdown.
+
+Modèle utilisé : Gemini Flash
+
