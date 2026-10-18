@@ -328,23 +328,20 @@ Charge estimée : soit environ 160 heure de travail(4 étudiant x 40 heures)
 
 ## 6.1. Livrables
 
- .L-01. Un outil fonctionnel de gestion du tournoi de tennis de table permettant d'encoder les scores et de calculer les classements des poules conformément à l'article 5 du règlement.
-.L-02 Des feuilles de match imprimables contenant les informations nécessaires pour le tournoi
-.L-03 Export des résultats comprenant les informations demandées par la fédération. Le format d’exportation (Excel ou CSV) sera choisi après une démonstration au client.
-.L-04 Un guide d'utilisation destiné aux bénévoles, expliquant les principales opérations à effectuer pendant le tournoi.
+ * L-01. Un outil fonctionnel de gestion du tournoi de tennis de table permettant d'encoder les scores et de calculer les classements des poules conformément à l'article 5 du règlement.
+* L-02 Des feuilles de match imprimables contenant les informations nécessaires pour le tournoi
+* L-03 Export des résultats comprenant les informations demandées par la fédération. Le format d’exportation (Excel ou CSV) sera choisi après une démonstration au client.
+* L-04 Un guide d'utilisation destiné aux bénévoles, expliquant les principales opérations à effectuer pendant le tournoi.
+
 ## 6.2. Échéances
 
-Semaine                                	Echéance
-S1 Du 19 au 23 octobre 2026	            Finalisation des besoins et des règles du tournoi.
-
-S2 Du 24 au 30 octobre 2026	            Conception de l'outil et mise en place de la gestion des joueurs, des poules et des matchs.
-
-S3 Du 31 octobre au 4 novembre 2026 	   Développement du calcul des scores et des classements, puis création des feuilles de match.
-
-S4 Du 5 au 8 novembre 2026	               Mise en place de l’export des résultats et tests du fonctionnement hors connexion.
-
-S5 Du 9 au 14 novembre 2026	            Correction des problèmes, rédaction du guide d’utilisation et validation avec le client.
-
+| Semaine | Période | Échéance |
+|---|---|---|
+| S1 | Du 19 au 23 octobre 2026 | Finalisation des besoins et des règles du tournoi |
+| S2 | Du 24 au 30 octobre 2026 | Conception de l'outil et gestion des joueurs, poules et matchs |
+| S3 | Du 31 octobre au 4 novembre 2026 | Calcul des scores et classements, création des feuilles de match |
+| S4 | Du 5 au 8 novembre 2026 | Export des résultats et tests hors connexion |
+| S5 | Du 9 au 14 novembre 2026 | Corrections, rédaction du guide et validation avec le client |
 
 ## 6.3. Retours vers le client
 
