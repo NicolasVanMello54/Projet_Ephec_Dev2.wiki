@@ -57,23 +57,34 @@ en direct afin de déterminer automatiquement le vainqueur de la compétition.
 
 ## 1.3. Objectifs du projet
 
-- Ce que le projet permet concrètement de résoudre. Chaque objectif doit être mesurable.
-- Plus-value de la réalisation : qu'est-ce que le client va gagner avec ce projet ? Idéalement quantifiable.
-- Risques en cas de non-réalisation, alternatives possibles.
+#### 1. Calcul automatique et sans erreur
+Remplacer le fichier Excel pour que l'application gère toute seule le classement des poules et calcule les égalités sans se tromper.
+
+#### 2. Synchronisation des trois postes
+Permettre aux trois organisateurs de travailler en même temps sur trois ordinateurs respectifs sans écraser les données des autres.
+
+#### 3. Fiabilité avec beaucoup de joueurs
+Garantir un système stable, capable de gérer une centaine de joueurs de manière fluide sans perte de données.
+
+**Plus-value de la réalisation** : Gagner du temps le jour du tournoi, éviter les erreurs de calcul et réduire le stress des organisateurs.
+
+**Risques en cas de non-réalisation** : Garder l'ancien fichier Excel, continuer à faire des erreurs dans les classements, et faire attendre les joueurs.
 
 # 2. Description générale
 
-Objectif de cette section : donner les grandes lignes de la solution à réaliser.
-
 ## 2.1. Vue d'ensemble du produit et de son environnement
 
-- Systèmes existants avec lesquels la solution doit cohabiter ou communiquer
-- Interfaces avec ces systèmes
-- ...
+- L'application est utilisé depuis les pc de l'organisation, qui sont au nombre de trois
+- le club ne possède aucun système informatique existant à integrer. La liste des membres est tenue dans un fichier
+Excel.
+
 
 ## 2.2. Profils utilisateurs (acteurs)
 
-Pour chaque type d'utilisateur : qui il est, ce qu'il attend du système, son niveau de familiarité avec l'informatique, ses contraintes particulières.
+| Acteur | Description |
+| --- | --- | 
+| Organisateur | A tous les droits. il encode les inscriptions, lance la génération des poules , modifie manuellement la composition des poules si besoin, et gère les cas exceptionnels|
+| Encodeur | A des droits limités et une interface simplifiée au maximum. ce porfil ne peut que consulter les tableaux des matchs et encoder les scores au fur et à mesure de la journée. il ne peut pas modifier la structure du tournoi |
 
 ## 2.3. Périmètre
 
