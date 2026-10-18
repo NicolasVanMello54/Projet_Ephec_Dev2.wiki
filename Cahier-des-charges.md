@@ -502,7 +502,8 @@ Sur quelles bases le client acceptera-t-il la livraison ?
 
 # 8. Maintenance *(optionnel)*
 
-Qui corrige les anomalies après la livraison, et pendant combien de temps ? Comment le client demande-t-il des évolutions ? Comment cela est-il facturé? 
+Le groupe corrige les anomalies signalées jusqu’à la fin du tournoi. Les demandes d’évolution sont notées dans
+GitHub, en vue d’une éventuelle reprise du projet.
 
 # 9. Questions ouvertes
 
