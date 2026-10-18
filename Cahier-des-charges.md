@@ -447,33 +447,24 @@ La fonctionnalité F-08 :
 
 ## 3.2. Exigences non fonctionnelles
 
-Les exigences non fonctionnelles précisent la manière dont le système doit fonctionner, en termes de critères de qualité et de performances, indépendamment des fonctionnalités métier. Aspects couverts : sécurité, performance, disponibilité, maintenabilité, ergonomie, accessibilité, compatibilité...
-
-Les exigences non fonctionnelles doivent être précises et vérifiables. Leur formulation doit être non ambiguë et mesurable.
-
-*Exemples d'exigences non fonctionnelles claires :*
-
-- *ENF-xx Le système doit avoir un SLA de 99 % (être disponible 99 % du temps).*
-- *ENF-xx Toutes les fonctionnalités du MVP doivent être utilisables avec un lecteur d'écran (utilisateurs non-voyants).*
-- *ENF-xx La page d'accueil doit être chargée en moins d'une seconde pour 99 % des requêtes.*
-- *ENF-xx Le système doit tourner sur une machine disposant de 2 Go de mémoire vive.*
-
-*Exemples d'exigences non fonctionnelles floues :*
-
-- *ENF-xx Le système doit être rapide et fiable.*
-- *ENF-xxLe système doit tourner sur les navigateurs modernes.*
-
-Les exigences non fonctionnelles doivent également pouvoir être vérifiées. Pour chacune, indiquez comment.  Par exemple : 
 
 | ID | Exigence | Vérification |
 | --- | --- | --- |
-| *ENF-03* | *Page d'accueil chargée en moins d'une seconde* | *Mesure du temps de chargement sur 100 requêtes, avec la connexion du client* |
+| **ENF-01** | **Synchronisation en Temps Réel (LAN)** : L'application web en réseau local doit synchroniser instantanément les modifications effectuées par les 3 postes de la table de marque sans écraser les données ni demander de rafraîchissement manuel. | Saisie simultanée de scores sur le poste 1 et le poste 2. Le poste 3 (Organisateur) doit voir les deux scores s'actualiser sur son écran en moins de 1 seconde. |
+| **ENF-02** | **Performance des algorithmes** : L'importation du fichier Excel initial (~100 joueurs), la répartition en serpentin (RM-02/RM-03) et le calcul automatique des égalités triples complexes (RM-06) doivent s'exécuter en moins de 2 secondes pour éviter tout attroupement de joueurs. | Lancement du serpentin sur un jeu de données de test de 120 joueurs fictifs répartis sur 25 poules avec des égalités parfaites. Mesure informatique du temps de traitement. |
+| **ENF-03** | **Zéro Dépendance Internet** : Conformément au périmètre exclus, l'application doit exécuter 100% de ses fonctionnalités (calculs, saisies, stockage, impressions) de manière locale, sans aucune requête vers l'extérieur du réseau du gymnase. | Déconnexion complète de la box internet du gymnase (en conservant uniquement le switch LAN actif). Validation qu'un tournoi complet peut être géré sans plantage. |
+| **ENF-04** | **Prise en main et Ergonomie** : L'interface du profil "Encodeur" doit être tellement évidente qu'un bénévole non-informaticien (instituteur, retraité) doit être totalement autonome sur la saisie d'un score (RM-13) après 15 minutes maximum de formation. | Test chronométré avec deux personnes externes au projet. Après 15 minutes d'explications, ils doivent réussir à saisir un score complet set par set en moins de 30 secondes. |
+
 
 # 4. Contraintes
 
-Indiquez ici les éléments qui sont imposés dans le projet : des contraintes internes ou externes qui limitent ou imposent des choix techniques (ex : choix d'un langage de programmation, intégration à une base de données existante), ou qui auront un impact sur le déroulement du projet (ex : délai, contraintes de confidentialité, ...). Les contraintes peuvent également être réglementaires ou législatives (ex : RGPD, documentation aux normes ISO en vigueur, ...).
-
-Attention : une technologie ne figure ici que si elle est **réellement imposée** par le client ou par l'environnement. Sinon, c'est un choix de conception, qui n'a pas sa place dans le cahier des charges.
+- **Contrainte d'Infrastructure (Externe) :** Le gymnase ayant un Wi-Fi instable et une mauvaise couverture 4G, l'application doit obligatoirement être conçue pour être déployée sur un **réseau local (LAN)** indépendant d'Internet.
+- **Contrainte Matérielle (Interne) :** L'application doit s'exécuter sur les **trois ordinateurs portables** existants fournis par le club le jour J à la table de marque (section 2.1).
+- **Contrainte d'Hébergement & Budget (Interne) :** Le club étant une association gérée par des bénévoles, l'application doit être **100% gratuite à l'usage**. Le serveur web et la base de données doivent s'exécuter localement sur l'une des machines (coût d'infrastructure de 0 €/mois).
+- **Contrainte d'Administration (Interne) :** Aucun informaticien n'est présent le jour du tournoi. L’application doit être résiliente et ne demander aucune maintenance technique, écriture de scripts ou manipulation de base de données en ligne de commande (voir ENF-04).
+- **Contrainte de Délais (Projet) :** Le tournoi ayant lieu début décembre 2026, les échéances de livraison sont strictes :
+  - **Début novembre 2026 :** Livraison du **Prototype (MVP)** pour le test à blanc avec le comité (4 semaines avant le tournoi).
+  - **Mi-novembre 2026 :** Livraison de la **Version finale** stabilisée et validée (2 semaines avant le tournoi).
 
 # 5. Budget
 
@@ -505,11 +496,13 @@ Le client sera consulté pendant le développement afin de vérifier que l’app
 
 # 7. Validation du projet
 
-Sur quelles bases le client acceptera-t-il la livraison ?
-
-- Qui effectue la validation (recette), et à quel(s) moment(s) (MVP, versions intermédiaires, version finale) ?
-- Sur quelle base : (ex : les critères d'acceptation de la section 3, ou une version plus complète définie dans un autre document annexe, ou ...) 
-- Comment les anomalies sont-elles signalées et suivies ? Elles doivent citer l'identifiant de l'exigence concernée (ex : EF-01.3).
+- **Qui effectue la validation (recette), et à quel(s) moment(s) :** M. Marc Delvaux (Président du club) en tant que client effectue la validation principale, assisté par les membres du Comité pour simuler les rôles d'utilisateurs le jour J.
+  - **Validation du MVP (Début novembre 2026) :** Phase de recette centrée sur le prototype en "test à blanc". Elle valide l'import Excel, la saisie des présences/paiements (F-04) et la génération des poules en serpentin (F-05) en utilisant une liste de 120 joueurs fictifs validée avec le client, afin de vérifier que les calculs s'exécutent sous la limite stricte des 2 secondes (voir ENF-02).
+  - **Validation Finale (Mi-novembre 2026) :** Recette globale de clôture deux semaines avant le tournoi. Elle valide la saisie des scores en direct sur 3 postes (F-06), les départages automatiques (RM-06) et la bascule vers le tableau final (RM-07 à RM-10).
+- **Sur quelle base :** La validation s’appuiera strictement sur la conformité aux **Critères d’Acceptation (CA)** définis dans la section 3.1 pour les exigences fonctionnelles, et sur les protocoles de **Vérification** de la section 3.2 pour les exigences non fonctionnelles. Si tous les critères indispensables sont validés, le client prononcera officiellement la réception du produit.
+- **Comment les anomalies sont-elles signalées et suivies :** Les anomalies détectées par le client ou le Comité lui seront remontées directement (par e-mail ou lors des points de suivi). L'équipe de développement se chargera de consigner chaque problème dans un système de tickets (Issues GitHub) interne à l'équipe. Pour le client, un suivi clair et sans jargon technique sera partagé, affichant obligatoirement : un numéro de ticket, la date de signalement, l'identifiant de l'exigence concernée (ex : EF-06.2 ou ENF-01), la description du problème, et l'un des deux états principaux exigés par M. Delvaux :
+  1. *Ouvert* : L'anomalie est en cours d'analyse ou de correction par l'équipe (regroupant les états internes *En cours de traitement*, *Planifié* ou *Impossible*).
+  2. *Fermé* : L'anomalie est officiellement résolue, testée et validée comme *Corrigée*.
 
 # 8. Maintenance *(optionnel)*
 
@@ -523,7 +516,12 @@ Mieux vaut une question ouverte clairement identifiée qu'une supposition prése
 
 # 10. Glossaire
 
-Les termes métier et les abréviations utilisés dans le document, avec leur définition.
+- **Réseau Local (LAN / Local Area Network) :** Réseau informatique restreint au gymnase connectant les trois ordinateurs portables de la table de marque entre eux via un commutateur (switch) ou un routeur local, permettant d'échanger des données en temps réel sans passer par Internet.
+- **Table de marque :** Espace physique central dans le gymnase où se regroupent les organisateurs (l'Organisateur et le Comité) pour centraliser la saisie des scores, attribuer les tables de jeu et piloter le planning de la journée.
+- **Méthode du Serpentin :** Algorithme de répartition équitable des joueurs dans les poules. Il consiste à classer les joueurs par niveau décroissant (points de classement fédéral) et à les distribuer dans les poules en faisant des "aller-retours" (ex: Poule A, Poule B, Poule C, puis Poule C, Poule B, Poule A) pour équilibrer parfaitement le niveau moyen de chaque groupe.
+- **Départage (Égalité complexe) :** Règle de calcul mathématique automatique (RM-06) appliquée lorsque 3 joueurs ou plus ont le même nombre de victoires, calculant les ratios de sets puis de points uniquement sur les matchs qui les ont opposés.
+- **Minimum Viable Product (MVP) / Prototype :** Version intermédiaire de l'application comprenant uniquement les fonctionnalités essentielles et indispensables (Inscriptions, Paiements, Poules) développée pour être testée à blanc au début du mois de novembre.
+- **Recette (ou Validation) :** Phase durant laquelle le client teste l'application livrée pour vérifier qu'elle est conforme aux exigences et aux critères d'acceptation du cahier des charges avant d'en valider l'utilisation officielle.
 
 # Annexes
 
