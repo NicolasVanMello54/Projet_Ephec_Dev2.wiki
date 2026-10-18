@@ -174,6 +174,7 @@ EF-01.9 L'administrateurn n'encode aucune information concernant le matériel de
 ## F-05: Editer les documents et exporter les résultats
 * EF-06.1 L'administrateur peut imprimer en un clic l'ensemble des feuilles de match pr^tes pour le dépot sur les tables de jeu
 * EF-06.2 Le système permet de générer automatiquement un fichier écapitulatif propre et conforme aux exigences fédérales contenant les numéros de licence des deux joueurs et le score exact de chaque match, afin de supprimer la recopie manuelle de fin de tournoi.
+* test du push et pull
 ### Vue d'ensemble
 
 Ce tableau reprend la liste de toutes les fonctionnalités, avec les intervenants concernés par chacune d'elle
