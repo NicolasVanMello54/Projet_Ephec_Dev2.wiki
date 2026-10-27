@@ -80,7 +80,17 @@ Excel.
 
 ## 2.3. Périmètre
 
-**Inclus:** Intégration direct du fichier Excel tenu par l'organisateur pour charger l'ensemble des joueurs sans double saisie, génération automatique des poules et possibilités d'ajustement par l'organisateur, génération automatique du tableau à élimination directe, Impression des feuilles de match pour les tables et génération du rapport récapitulatif des résultats pour la fédération en fin de tournoi. 
+### Inclus dans le MVP :
+* **Import des données :** Chargement de la liste des joueurs via un fichier Excel/CSV (Nom, Prénom, Classement) sans saisie manuelle.
+* **Génération automatique des poules :** Répartition automatique des joueurs en poules (3 ou 4 joueurs) selon leur classement.
+* **Saisie des scores :** Interface minimale pour encoder le résultat de chaque match de poule.
+* **Calcul automatique :** Calcul instantané des scores au sein des poules et affichage des joueurs qualifiés.
+
+### Exclus du MVP (reportés aux itérations suivantes) :
+* Déplacement/ajustement manuel des joueurs dans les poules après génération.
+* Arbre à élimination directe (tableau final).
+* Impression des feuilles de match papier.
+* Génération du rapport officiel pour la fédération.
 
 **Exclus:** (Validé avec M. Delvaux le 18\10 )
 
