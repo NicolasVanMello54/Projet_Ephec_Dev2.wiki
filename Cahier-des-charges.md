@@ -81,10 +81,10 @@ Excel.
 ## 2.3. Périmètre
 
 ### Inclus dans le MVP :
-* **Import des données :** Chargement de la liste des joueurs via un fichier Excel/CSV (Nom, Prénom, Classement) sans saisie manuelle.
-* **Génération automatique des poules :** Répartition automatique des joueurs en poules (3 ou 4 joueurs) selon leur classement.
-* **Saisie des scores :** Interface minimale pour encoder le résultat de chaque match de poule.
-* **Calcul automatique :** Calcul instantané des scores au sein des poules et affichage des joueurs qualifiés.
+* **Import des données :** Lecture d'un fichier source (Excel ou CSV) contenant la liste des joueurs (Nom, Prénom, Classement) via le terminal.
+* **Génération automatique des poules :** Répartition automatique et équilibrée des joueurs en poules de 3 ou 4 selon leur classement.
+* **Saisie console des scores :** Invite de commande simple permettant à l'organisateur d'encoder le résultat des matchs de poule directement dans le terminal.
+* **Calcul et affichage console :** Calcul automatique des points, affichage du classement de chaque poule et désignation textuelle des joueurs qualifiés.
 
 ### Exclus du MVP (reportés aux itérations suivantes) :
 * Déplacement/ajustement manuel des joueurs dans les poules après génération.
