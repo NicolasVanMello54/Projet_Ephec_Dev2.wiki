@@ -4,7 +4,7 @@
 
 
 # Diagramme de sequence (modèle 2 sequence) -> ne pas en tenir compte 
-Donald
+**Ange**
 ![Mon texte alternatif](diagramme.svg)
 
 
