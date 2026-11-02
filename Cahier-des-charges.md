@@ -537,9 +537,8 @@ Mieux vaut une question ouverte clairement identifiée qu'une supposition prése
 # Annexes
 
 Maquettes détaillées, exemples de données, schémas, comptes rendus ou transcripts des échanges avec le client, ...
-# Diagramme de sequence
 
-![Mon diagramme de sequence](diagramme.jpg)
 
 # Diagramme de sequence (modèle 2 sequence) -> ne pas en tenir compte
-![Mon diagramme de sequence](diagramme.jpg)
+![Mon texte alternatif](diagramme.svg)
+
