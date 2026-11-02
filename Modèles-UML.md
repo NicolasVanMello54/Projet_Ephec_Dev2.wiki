@@ -8,3 +8,6 @@
 ![Mon texte alternatif](diagramme.svg)
 
 
+# Diagramme d'utilisation 
+**Sophie**
+![Mon texte alternatif](Diagramme UML tournoi.svg)
