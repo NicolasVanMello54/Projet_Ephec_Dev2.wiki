@@ -9,4 +9,4 @@
 
 # Diagramme d'utilisation 
 **Sophie**
-![Mon texte alternatif](Diagramme1.svg)
+![Mon texte alternatif](diagramme1.svg)
