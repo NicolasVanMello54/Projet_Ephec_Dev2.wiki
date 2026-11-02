@@ -8,5 +8,5 @@
 ![Sequence](diagramme.svg)
 
 # Diagramme d'utilisation 
-**Sophie**
+**Sophie Mara**
 ![Mon texte alternatif](diagramme1.svg)
