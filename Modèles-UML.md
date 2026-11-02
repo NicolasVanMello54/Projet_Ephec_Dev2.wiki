@@ -10,4 +10,4 @@
 
 # Diagramme d'utilisation 
 **Sophie**
-![Mon texte alternatif](Diagramme UML tournoi.svg)
+![Mon texte alternatif](Diagramm.svg)
