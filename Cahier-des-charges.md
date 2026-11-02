@@ -538,7 +538,3 @@ Mieux vaut une question ouverte clairement identifiée qu'une supposition prése
 
 Maquettes détaillées, exemples de données, schémas, comptes rendus ou transcripts des échanges avec le client, ...
 
-
-# Diagramme de sequence (modèle 2 sequence) -> ne pas en tenir compte
-![Mon texte alternatif](diagramme.svg)
-
