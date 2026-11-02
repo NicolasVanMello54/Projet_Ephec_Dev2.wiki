@@ -5,6 +5,12 @@
 
 # Diagramme de sequence (modèle 2 sequence) -> ne pas en tenir compte 
 **Ange**
-![Mon texte alternatif](diagramme.svg)
+![Sequence](diagramme.svg)
+
+
+# Diagramme de sequence (modèle 2 sequence) -> ne pas en tenir compte 
+**Sophie**0
+![Cas d'utilisation](diagramme1.svg)
+
 
 
