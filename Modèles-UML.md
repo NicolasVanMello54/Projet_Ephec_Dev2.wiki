@@ -14,3 +14,6 @@
 
 
 
+# Diagramme d'utilisation 
+**Sophie**
+![Mon texte alternatif](Diagramm.svg)
