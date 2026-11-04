@@ -61,7 +61,7 @@ classDiagram
         + obtenir_vainqueur() Joueur
     }
 
-    GestionnaireJoueurs "1" --* "80..120" Joueur : 
+    GestionnaireJoueurs "1" --* "80..120" Joueur : charge et recherche
     Poule "1" --> "3..4" Joueur : regroupe
     Poule "1" --* "3..6" Match : orchestre
     Match --> "2" Joueur : oppose
