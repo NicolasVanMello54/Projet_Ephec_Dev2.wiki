@@ -16,6 +16,15 @@
 # Diagramme de classes (Mateo) (à refaire, classes incohérentes car fait après début code et rendu avant la fin)
 
 
+```mermaid
+classDiagram
+    direction TB
+    class Joueur {
+        
+    }
+```
+
+
 
 **Justification de mes choix pour le diagramme de classe :**
 Pour chacune des classes, les attributs ont, par sécurité, été mis en privé (symbole -). Cela permet de protéger les données pour éviter des modifications par erreur. À l'inverse, les méthodes ont été mises en public (symbole +) pour rester accessibles par les autres fichiers du projet. Les types des attributs et des méthodes sont en grande majorité déjà définis dans le code existant de l'application, auquel il faut se référer.
