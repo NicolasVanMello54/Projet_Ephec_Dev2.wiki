@@ -18,53 +18,59 @@
 ```mermaid
 classDiagram
     direction TB
-    
-    class Joueur {
-        - nom : String
-        - prenom : String
-        - numero_de_licence : int
-        - club : String
-        - classement : String
-        - date_naissance : date
-        - tableau_demande : String
-        - score : int
-        + age() int
-        + changer_classement(classement)
-        + changer_club(club)
-        + ajouter_score(points)
-    }
+        
+            class Joueur {
+                        - nom : str
+                                - prenom : str
+                                        - numero_de_licence : int
+                                                - club : str
+                                                        - classement : str
+                                                                - date_naissance : date
+                                                                        + tableau_demande : str
+                                                                                - score : int
+                                                                                        + nom() str
+                                                                                                + prenom() str
+                                                                                                        + numero_de_licence() int
+                                                                                                                + date_naissance() date
+                                                                                                                        + age() int
+                                                                                                                                + score() int
+                                                                                                                                        + club() str
+                                                                                                                                                + classement() str
+                                                                                                                                                        + changer_classement(classement)
+                                                                                                                                                                + changer_club(club)
+                                                                                                                                                                        + ajouter_score(points)
+            }
 
-    class GestionnaireJoueurs {
-        - chemin_fichier : String
-        - joueurs : Dict
-        + recup_joueur_licence(licence) Joueur
-        + recup_joueur_nom_prenom(nom, prenom) Joueur
-        + recup_tous_les_joueurs() List~Joueur~
-        + recup_joueurs_par_club(club) List~Joueur~
-        + recup_joueurs_par_tableau(tableau) List~Joueur~
-    }
+                class GestionnaireJoueurs {
+                            + chemin_fichier : str
+                                    + joueurs : dict
+                                            + recup_joueur_licence(numero_de_licence) Joueur
+                                                    + recup_joueur_nom_prenom(nom, prenom) Joueur
+                                                            + recup_tous_les_joueurs() list
+                                                                    + recup_joueurs_par_club(club) list
+                                                                            + recup_joueurs_par_tableau(tableau) list
+                }
 
-    class Poule {
-        - id_poule : String
-        - joueurs : List~Joueur~
-        - matchs : List~Match~
-        + generer_matchs()
-        + obtenir_classement_interne() List~Joueur~
-    }
+                    class Match {
+                                + joueur1 : str
+                                        + joueur2 : str
+                                                + poule : str
+                                                        + score1 : int
+                                                                + score2 : int
+                    }
 
-    class Match {
-        - joueur1 : Joueur
-        - joueur2 : Joueur
-        - score_sets_j1 : int
-        - score_sets_j2 : int
-        + enregistrer_score(sets_j1, sets_j2)
-        + obtenir_vainqueur() Joueur
-    }
+                        class Player {
+                                    + ranking : str
+                                            - ranking : str
+                                                    - raw_value : str
+                        }
 
-    GestionnaireJoueurs "1" --* "80..120" Joueur : charge et recherche
-    Poule "1" --> "3..4" Joueur : regroupe
-    Poule "1" --* "3..6" Match : orchestre
-    Match --> "2" Joueur : oppose
+                            GestionnaireJoueurs "1" --* "*" Joueur : instancie et stocke
+                            
+                        }
+                    }
+                }
+            }
 ```
 
 **Justification de mes choix pour le diagramme de classe :**
