@@ -13,7 +13,7 @@
 
 ***
 
-# Diagramme de classes (Mateo)
+# Diagramme de classes (Mateo) (à refaire, classes incohérentes)
 
 ```mermaid
 classDiagram
