@@ -148,3 +148,6 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 * Crée ou écrase un fichier Excel à l'emplacement de sortie contenant une feuille « Groups » où les classements des joueurs valides sont répartis aléatoirement par colonnes (« Poule 1 », « Poule n », etc.).
 * Affiche un message de confirmation dans la console.
 * Interrompt l'exécution du programme avec un message d'erreur si le fichier d'entrée est introuvable, vide ou corrompu.
+
+
+# Mateo :
