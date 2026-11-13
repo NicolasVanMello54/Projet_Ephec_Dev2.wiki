@@ -50,6 +50,30 @@
 - Si aucun joueur ne correspond, l'exception `JoueurIntrouvable` est levée.
 - Le dictionnaire `self.joueurs` n'est pas modifié.
 
+### Méthode `recup_joueurs_par_club`
+
+**Signature :** `GestionnaireJoueurs.recup_joueurs_par_club(self, club: str) -> list[Joueur]`
+
+**Pointeur vers la fonction: ** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_donnees.py#L82-L89
+
+**Tableau des valeurs d'entrée / sortie :**
+
+| Cas | Entrée (`club`) | État de `self.joueurs` | Résultat attendu |
+| :--- | :--- | :--- | :--- |
+| Plusieurs joueurs trouvés | `"TTC La Louvière"` | Contient 3 joueurs de ce club et 2 d'un autre club | Renvoie une liste contenant les 3 objets `Joueur` du club |
+| Aucun joueur trouvé | `"Club Inconnu"` | Contient des joueurs mais aucun de ce club | Renvoie une liste vide `[]` |
+| Dictionnaire vide | `"TTC La Louvière"` | `self.joueurs` est vide `{}` | Renvoie une liste vide `[]` |
+| Casse différente | `"ttc la louvière"` | Contient des joueurs enregistrés sous `"TTC La Louvière"` | Renvoie une liste vide `[]` (comparaison exacte avec `==`) |
+
+**Préconditions (PRE) :**
+- `self.joueurs` est déjà initialisé avec un dictionnaire d'objets `Joueur`.
+- `club` est une chaine de caractères (`str`) non vide qui indique le nom exact du club recherché.
+
+**Postconditions (POST) :**
+- La méthode renvoie une liste (`list`) avec tous les objets `Joueur` de `self.joueurs` dont l'attribut `club` est égal à `club`.
+- Si aucun joueur ne correspond, la méthode renvoie une liste vide `[]` sans faire d'erreur.
+- Le dictionnaire `self.joueurs` n'est pas modifié.
+
 
 
 # Ange
