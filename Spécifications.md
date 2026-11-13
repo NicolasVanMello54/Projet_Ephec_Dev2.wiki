@@ -23,3 +23,29 @@
 - La fonction renvoie un dictionnaire avec les numéros de licence comme clés et les objets `Joueur` correspondants comme valeurs.
 - Le fichier Excel n'est pas modifié.
 - Si le fichier n'existe pas, une erreur `FileNotFoundError` est levée.
+
+
+### Méthode `recup_joueur_nom_prenom`
+
+**Signature :** `GestionnaireJoueurs.recup_joueur_nom_prenom(self, nom: str, prenom: str) -> Joueur`
+
+**Pointeur vers la fonction**: https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_donnees.py#L73-L76
+
+**Tableau des valeurs d'entrée / sortie :**
+
+| Cas | Entrées (`nom`, `prenom`) | État de `self.joueurs` | Résultat attendu |
+| :--- | :--- | :--- | :--- |
+| Joueur trouvé (casse exacte) | `"Dupont"`, `"Jean"` | Contient un joueur Jean Dupont | Renvoie l'objet `Joueur` correspondant |
+| Joueur trouvé (casse différente) | `"DUPONT"`, `"jean"` | Contient un joueur Jean Dupont | Renvoie l'objet `Joueur` correspondant |
+| Joueur inexistant | `"Martin"`, `"Paul"` | Ne contient aucun Paul Martin | Lève une erreur `JoueurIntrouvable` |
+| Dictionnaire vide | `"Dupont"`, `"Jean"` | `self.joueurs` est vide `{}` | Lève une erreur `JoueurIntrouvable` |
+
+**Préconditions (PRE) :**
+- `self.joueurs` est déjà initialisé avec un dictionnaire d'objets `Joueur`.
+- `nom` et `prenom` sont deux chaines de caractères (`str`) non vides.
+
+**Postconditions (POST) :**
+- Si un joueur possède le même nom et le même prénom (sans tenir compte des majuscules/minuscules), la méthode renvoie cet objet `Joueur`.
+- Si plusieurs joueurs ont exactement le même nom et prénom, le premier trouvé dans le dictionnaire est renvoyé.
+- Si aucun joueur ne correspond, l'exception `JoueurIntrouvable` est levée.
+- Le dictionnaire `self.joueurs` n'est pas modifié.
