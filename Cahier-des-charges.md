@@ -1,13 +1,14 @@
 # Cahier des charges
 
+## Informations générales du document
 
-# Informations sur le document
-
-- Cahier des charges - Système de gestion de tournoi de tennis de table
-- Ange, Sophie, Mateo, Nicolas
-- Historique : v0.1 brouillon
-- Date de validation par le client
-- ...
+* **Titre du projet :** Système de gestion de tournoi de tennis de table
+* **Auteurs :** Ange, Sophie, Mateo, Nicolas
+* **Version actuelle :** v1.0 Brouillon
+* **Statut de validation :** En cours de validation
+* **Date de validation par le client : en attente
+* **Client:** M Delvaux
+* **Outil utilisé :** Google Gemini.
 
 ## Conventions d'identification
 
