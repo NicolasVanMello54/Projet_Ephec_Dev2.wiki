@@ -7,7 +7,7 @@
 
 **Pointeur vers la fonction:** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_donnees.py#L8-L39
 
-**Tableau dews valeurs entrée/sortie
+**Tableau dews valeurs entrée/sortie**
 | Cas | Entrée (`chemin_fichier`) | Contenu du fichier | Résultat attendu |
 | :--- | :--- | :--- | :--- |
 | Fichier normal | `"data/joueurs.xlsx"` | Fichier Excel valide avec 5 joueurs et une ligne de titres | Renvoie un dictionnaire avec les 5 objets `Joueur` (clé = numéro de licence) |
