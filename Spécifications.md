@@ -49,3 +49,78 @@
 - Si plusieurs joueurs ont exactement le même nom et prénom, le premier trouvé dans le dictionnaire est renvoyé.
 - Si aucun joueur ne correspond, l'exception `JoueurIntrouvable` est levée.
 - Le dictionnaire `self.joueurs` n'est pas modifié.
+
+
+
+# Ange
+# Documentation des méthodes `AllErrors`
+
+## Méthode `verify_str`
+
+**Signature :** `AllErrors.verify_str(value: Any, field_name: str) -> str`
+
+### Tableau des valeurs d'entrée / sortie
+
+| Cas | Entrées (`value`, `field_name`) | Résultat attendu |
+| :--- | :--- | :--- |
+| Chaîne valide avec espaces | `"prenom"`, `"nom"` | Renvoie `"prenom"` |
+| Nombre valide | `12345`, `"licence"` | Renvoie `"12345"` |
+| Valeur nulle | `None`, `"nom"` | Lève une erreur `InputTypeError` |
+| Chaîne vide ou espaces seuls | `"   "`, `"club"` | Lève une erreur `InputTypeError` |
+
+### Préconditions (PRE)
+* Le libellé du champ est une chaîne de caractères non vide.
+
+### Postconditions (POST)
+* Retourne la donnée convertie en chaîne de caractères et débarrassée des espaces inutiles en début et en fin.
+* Lève une exception `InputTypeError` si la donnée vaut `None` ou est vide après nettoyage.
+
+---
+
+## Méthode `verify_if_file_exists`
+
+**Signature :** `AllErrors.verify_if_file_exists(destination_file: str) -> None`
+
+### Tableau des valeurs d'entrée / sortie
+
+| Cas | Entrée (`destination_file`) | État du disque | Résultat attendu |
+| :--- | :--- | :--- | :--- |
+| Fichier existant | `"data/joueurs.xlsx"` | Le fichier est présent dans le dossier | Termine normalement (renvoie `None`) |
+| Fichier inexistant | `"data/inconnu.xlsx"` | Le fichier est absent du dossier | Lève une erreur `DatasheetError` |
+
+### Préconditions (PRE)
+* Le chemin cible fourni est une chaîne de caractères non vide.
+
+### Postconditions (POST)
+* Ne retourne aucune valeur et ne modifie pas le fichier sur le disque si celui-ci existe.
+* Lève une exception `DatasheetError` si aucun fichier n'existe à l'emplacement indiqué.
+
+
+# Documentation : Fonction `generate_groups`
+
+## Signature
+
+```python
+generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -> None
+```
+
+## Tableau des valeurs d'entrée / sortie
+
+| Cas | Entrées (`input_file`, `output_file_path`, `group_length`) | Contenu du fichier d'entrée | Résultat attendu |
+| :--- | :--- | :--- | :--- |
+| **Fichier valide** | `"data/joueurs.xlsx"`, `"out/poules.xlsx"`, `3` | Fichier Excel valide avec les n joueurs et une ligne d'en-tête | Crée `"out/poules.xlsx"` avec n colonnes (Poule 1, Poule 2, Poule n) répartissant les n joueurs aléatoirement (n1, n2 et nm) |
+| **Fichier avec cellules invalides** | `"data/mixte.xlsx"`, `"out/poules.xlsx"`, `4` | Fichier contenant 4 joueurs valides et 2 cellules vides/invalides | Ignore les cellules invalides (affiche un avertissement) et crée `"out/poules.xlsx"` avec une seule colonne (Poule 1) de 4 joueurs |
+| **Fichier vide ou sans joueur valide** | `"data/vide.xlsx"`, `"out/poules.xlsx"`, `3` | Fichier Excel vide ou ne contenant aucune donnée valide | Affiche un message d'erreur et interrompt le programme (`SystemExit` avec code 1) |
+| **Fichier inexistant** | `"data/inconnu.xlsx"`, `"out/poules.xlsx"`, `3` | Le fichier d'entrée n'existe pas dans le répertoire | Affiche un message d'erreur et interrompt le programme (`SystemExit` avec code 1) |
+
+## Préconditions (PRE)
+
+* Le chemin d'entrée désigne un fichier au format Excel (`.xlsx`) lisible.
+* Le chemin de sortie est un chemin de destination valide et accessible en écriture.
+* La taille d'une poule est un entier strictement positif (minimum 1).
+
+## Postconditions (POST)
+* Ne retourne aucune valeur (`None`).
+* Crée ou écrase un fichier Excel à l'emplacement de sortie contenant une feuille « Groups » où les classements des joueurs valides sont répartis aléatoirement par colonnes (« Poule 1 », « Poule n », etc.).
+* Affiche un message de confirmation dans la console.
+* Interrompt l'exécution du programme avec un message d'erreur si le fichier d'entrée est introuvable, vide ou corrompu.
