@@ -4,6 +4,7 @@
 
 
 **Signature :** def lire_joueurs(chemin_fichier: str) -> dict
+**Pointeur vers la fonction:** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_donnees.py#L8-L43
 
 **Tableau dews valeurs entrée/sortie
 | Cas | Entrée (`chemin_fichier`) | Contenu du fichier | Résultat attendu |
