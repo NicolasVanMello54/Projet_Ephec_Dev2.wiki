@@ -54,7 +54,7 @@
 
 **Signature :** `GestionnaireJoueurs.recup_joueurs_par_club(self, club: str) -> list[Joueur]`
 
-**Pointeur vers la fonction: ** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_donnees.py#L82-L89
+**Pointeur vers la fonction:** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_donnees.py#L82-L89
 
 **Tableau des valeurs d'entrée / sortie :**
 
