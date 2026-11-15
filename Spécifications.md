@@ -156,4 +156,5 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 
 **Signature :** def determiner_vainqueurs_poules(liste_matchs: list[Match]) -> None
 
+**Pointeur vers la fonction:** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_classements.py#L1-L51
 
