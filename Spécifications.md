@@ -153,3 +153,7 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 # Mateo :
 
 ### Fonction `determiner_vainqueurs_poules`
+
+**Signature :** def determiner_vainqueurs_poules(liste_matchs: list[Match]) -> None
+
+
