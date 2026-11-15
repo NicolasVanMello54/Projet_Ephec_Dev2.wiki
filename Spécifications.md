@@ -158,3 +158,9 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 
 **Pointeur vers la fonction:** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_classements.py#L1-L51
 
+
+| Cas testé | Entrée (`liste_matchs`) | Valeur de retour | Effet de bord / Exception |
+| :--- | :--- | :--- | :--- |
+| **Cas nominal** (1 poule, 3 matchs) | `[Match("Jean", "Sophie", "Poule 1", 3, 1), Match("Pierre", "Sophie", "Poule 1", 3, 0), Match("Jean", "Pierre", "Poule 1", 3, 2)]` | `None` | Affiche dans la console :<br>`Poule 1 :`<br>`Jean a 2 victoire(s)`<br>`Sophie a 0 victoire(s)`<br>`Pierre a 1 victoire(s)`<br>`Le premier est : Jean` |
+| **Cas limite** (Liste vide) | `[]` | `None` | N'affiche rien dans la console. |
+| **Cas d'erreur** (Match non joué) | `[Match("Jean", "Sophie", "Poule 1", None, None)]` | *Aucune* | Lève une `TypeError` lors de la comparaison `None > None`. |
