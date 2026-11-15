@@ -161,6 +161,10 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 
 | Cas testé | Entrée (`liste_matchs`) | Valeur de retour | Affichage console(effet de Bord)  |
 | :--- | :--- | :--- | :--- |
-| **Cas nominal** (1 poule, 3 matchs) | [Match("Jean", "Sophie", "Poule 1", 3, 1), Match("Pierre", "Sophie", "Poule 1", 3, 0), Match("Jean", "Pierre", "Poule 1", 3, 2)] | None | Affiche dans la console :<br>`Poule 1 :`<br>Jean a 2 victoire(s)`<br>`Sophie a 0 victoire(s)`<br>`Pierre a 1 victoire(s)`<br>`Le premier est : Jean |
+| **Cas nominal** (1 poule, 3 matchs) | [Match("Jean", "Sophie", "Poule 1", 3, 1), Match("Pierre", "Sophie", "Poule 1", 3, 0), Match("Jean", "Pierre", "Poule 1", 3, 2)] | None | Affiche dans la console : Poule 1 : 
+Jean a 2 victoire(s)
+Sophie a 0 victoire(s)
+Pierre a 1 victoire(s)
+Le premier est : Jean |
 | **Cas liste vide** | `[]` | None | N'affiche rien dans la console. |
 | **Cas scores manquants** | [Match("Jean", "Sophie", "Poule 1", None, None)] | *Aucune* | Lève une TypeError lors de la comparaison `None > None`. |
