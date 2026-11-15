@@ -171,7 +171,7 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
     - liste_matchs doit être une liste contenant des dictionnaires. Un dictionnaire par match
     - chaque match (dictionnaire) dans liste_matchs doit avoir les propriétés :
 
-            - poule (str)
+    - poule (str)
 	- joueur1 (str)
 	- joueur2 (str)
 	- score1 (int)
