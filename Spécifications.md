@@ -186,3 +186,116 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
     - Effet de bord : Imprime dans la console le nom du vainqueur
 
 
+**SOPHIE**
+
+# Fonction creer_matchs
+
+**Signature :**
+```python
+def creer_matchs(fichier_excel):
+```
+
+**Pointeur vers la fonction :** [gestion_matchs.py – lignes 16 à 54](https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_matchs.py#L16-L54)
+
+### Tableau des valeurs d'entrée / sortie
+
+| Cas | Entrée (`fichier_excel`) | Contenu du fichier | Résultat attendu |
+|---|---|---|---|
+| Fichier normal | `data/generated_groups.xlsx` | Une poule contenant 3 joueurs | Renvoie une liste contenant 3 matchs |
+| Deux joueurs | Fichier Excel valide | Une poule contenant 2 joueurs | Renvoie une liste contenant 1 match |
+| Un seul joueur | Fichier Excel valide | Une poule contenant 1 joueur | Renvoie une liste vide |
+| Colonne vide | Fichier Excel valide | Une colonne sans valeur | Aucun match créé pour cette colonne |
+| Fichier inexistant | `data/inconnu.xlsx` | Le fichier n'existe pas | Lève une exception `FileNotFoundError` |
+| Fichier invalide | Fichier Excel non valide | Le fichier ne peut pas être lu | Une erreur de lecture ou de format est propagée |
+
+### Préconditions (PRE)
+
+- `fichier_excel` est une chaîne de caractères (`str`) qui indique le chemin vers un fichier Excel.
+- Le fichier existe et est accessible en lecture.
+- Chaque colonne représente une poule : la première valeur non vide correspond au nom de la poule, les suivantes correspondent aux joueurs.
+
+### Postconditions (POST)
+
+- La fonction renvoie une liste contenant les matchs créés.
+- Chaque match associe deux joueurs appartenant à la même poule.
+- Chaque combinaison de deux joueurs est créée une seule fois.
+- Les scores des matchs sont initialisés à `None`.
+- Les colonnes contenant moins de trois valeurs non vides au total, nom de la poule compris, ne génèrent aucun match.
+- Le fichier Excel d'origine n'est pas modifié.
+
+---
+
+# Fonction saisir_scores
+
+**Signature :**
+```python
+def saisir_scores(matchs):
+```
+
+**Pointeur vers la fonction :** [gestion_matchs.py – lignes 57 à 79](https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_matchs.py#L57-L79)
+
+### Tableau des valeurs d'entrée / sortie
+
+| Cas | Entrée (`matchs`) | Saisie de l'utilisateur | Résultat attendu |
+|---|---|---|---|
+| Scores normaux | Une liste contenant un match | `11` et `8` | Les deux scores sont enregistrés |
+| Score égal à zéro | Une liste contenant un match | `0` et `8` | Les scores sont acceptés |
+| Score négatif | Une liste contenant un match | `-2` et `8` | Affiche un message d'erreur et redemande les scores |
+| Saisie incorrecte | Une liste contenant un match | `abc` et `8` | Affiche un message d'erreur et redemande les scores |
+| Plusieurs matchs | Une liste contenant plusieurs matchs | Des scores valides pour chaque match | Les scores de chaque match sont enregistrés |
+| Liste vide | `[]` | Aucune saisie | La fonction termine sans demander de score |
+
+### Préconditions (PRE)
+
+- `matchs` est un itérable contenant des objets de type `Match`.
+- Chaque objet possède les attributs `joueur1`, `joueur2`, `poule`, `score1` et `score2`.
+
+### Postconditions (POST)
+
+- Chaque match traité possède deux scores entiers positifs ou nuls.
+- Les attributs `score1` et `score2` des objets `Match` sont mis à jour.
+- Les scores ne sont enregistrés qu'après une saisie valide des deux valeurs.
+- La fonction ne renvoie aucune valeur (`None`).
+- Les noms des joueurs et le nom des poules ne sont pas modifiés.
+
+---
+
+# Fonction enregistrer_excel
+
+**Signature :**
+```python
+def enregistrer_excel(matchs, fichier_sortie):
+```
+
+**Pointeur vers la fonction :** [gestion_matchs.py – lignes 82 à 122](https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/gestion_matchs.py#L82-L122)
+
+### Tableau des valeurs d'entrée / sortie
+
+| Cas | Entrée (`matchs`, `fichier_sortie`) | Contenu / état | Résultat attendu |
+|---|---|---|---|
+| Enregistrement normal | Liste de matchs et `resultats_tournoi.xlsx` | Matchs avec scores renseignés | Crée le fichier Excel avec les matchs et les scores |
+| Liste vide | `[]` et un chemin valide | Aucun match à enregistrer | Crée un fichier Excel avec les en-têtes uniquement |
+| Scores non renseignés | Liste contenant un match avec des scores à `None` | Scores absents | Les cellules des scores restent vides |
+| Fichier existant | Chemin vers un fichier déjà existant | Destination accessible en écriture | Le fichier existant est remplacé |
+| Dossier inexistant | Chemin vers un dossier absent | Destination inaccessible | Une erreur liée au chemin est propagée |
+| Accès refusé | Chemin vers un fichier non accessible en écriture | Droits insuffisants | Lève une exception `PermissionError` |
+
+### Préconditions (PRE)
+
+- `matchs` est un itérable contenant des objets de type `Match`.
+- Chaque objet possède les attributs `poule`, `joueur1`, `joueur2`, `score1` et `score2`.
+- `fichier_sortie` indique un chemin de destination accepté par `openpyxl`.
+- Le dossier de destination existe et est accessible en écriture.
+
+### Postconditions (POST)
+
+- Un nouveau classeur Excel est créé.
+- La feuille active porte le nom « Matchs et scores ».
+- Les colonnes sont créées dans l'ordre suivant : Poule, Joueur 1, Score 1, Score 2 et Joueur 2.
+- Une ligne est ajoutée pour chaque match.
+- Les scores non renseignés (`None`) apparaissent comme des cellules vides.
+- La largeur des colonnes est ajustée automatiquement.
+- Le fichier est enregistré à l'emplacement indiqué.
+- Le classeur est fermé après un enregistrement réussi.
+- Les objets `Match` ne sont pas modifiés.
+- La fonction ne renvoie aucune valeur (`None`).
