@@ -186,7 +186,7 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
     - Effet de bord : Imprime dans la console le nom du vainqueur
 
 
-**SOPHIE**
+# SOPHIE : 
 
 # Fonction creer_matchs
 
