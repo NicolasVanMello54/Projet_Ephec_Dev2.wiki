@@ -298,4 +298,4 @@ def enregistrer_excel(matchs, fichier_sortie):
 - Le fichier est enregistré à l'emplacement indiqué.
 - Le classeur est fermé après un enregistrement réussi.
 - Les objets `Match` ne sont pas modifiés.
-- La fonction ne renvoie aucune valeur (`None`).
+- La fonction ne renvoie aucune valeur (`None`)..
