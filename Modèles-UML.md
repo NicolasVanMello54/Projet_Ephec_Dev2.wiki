@@ -19,9 +19,54 @@
 ```mermaid
 classDiagram
     direction TB
+    
     class Joueur {
-        
+        - nom : str
+        - prenom : str
+        - numero_de_licence : int
+        - club : str
+        - classement : str
+        - date_naissance : date
+        + tableau_demande : str
+        - score : int
+        + nom() str
+        + prenom() str
+        + numero_de_licence() int
+        + date_naissance() date
+        + age() int
+        + score() int
+        + club() str
+        + classement() str
+        + changer_classement(classement)
+        + changer_club(club)
+        + ajouter_score(points)
     }
+
+    class GestionnaireJoueurs {
+        + chemin_fichier : str
+        + joueurs : dict
+        + recup_joueur_licence(numero_de_licence) Joueur
+        + recup_joueur_nom_prenom(nom, prenom) Joueur
+        + recup_tous_les_joueurs() list
+        + recup_joueurs_par_club(club) list
+        + recup_joueurs_par_tableau(tableau) list
+    }
+
+    class Match {
+        + joueur1 : str
+        + joueur2 : str
+        + poule : str
+        + score1 : int
+        + score2 : int
+    }
+
+    class Player {
+        + ranking : str
+        - ranking : str
+        - raw_value : str
+    }
+
+    GestionnaireJoueurs "1" --* "*" Joueur : instancie et stocke
 ```
 
 
