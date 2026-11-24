@@ -13,7 +13,7 @@
 
 ***
 
-# Diagramme de classes (Mateo) (à refaire, classes incohérentes car fait après début code et rendu avant la fin)
+# Diagramme de classes (Mateo) (version 5 novembre)
 
 
 ```mermaid
