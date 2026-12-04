@@ -21,3 +21,6 @@ https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/test/test_ange.
 
 ### Test de la fonction determiner_vainqueur
 https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/test/test_mateo.py#L1-L85
+
+### Test de la fonction
+https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/test/test_mateo.py#L83-L145
