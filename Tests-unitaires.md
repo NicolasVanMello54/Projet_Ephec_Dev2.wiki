@@ -10,3 +10,9 @@ https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/test/testnicola
 
 ### Tests unitaires de la méthode `recup_joueurs_par_club()`
 https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/test/testnicolas.py#L156-L209
+
+### test Unitaire de la méthode `generer_poules()`
+https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/fa029c8a6a7de6faf8669eb6650d6c1dbe67c17f/test/test_ange.py#L34 
+
+### test Unitaire de la classe 'AllErrors'
+https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/libs/exceptions.py#L21
