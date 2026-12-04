@@ -24,3 +24,6 @@ https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/test/test_mateo
 
 ### Test de la fonction creer_matchs
 https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/test/test_mateo.py#L83-L145
+
+### Test de la fonction recup_joueurs_par_tableau
+https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/main/test/test_mateo.py#L150-L207
