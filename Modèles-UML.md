@@ -19,7 +19,6 @@ Voici nos principaux choix de conception par rapport au cahier des charges et à
 * **Phase finale (`PhaseFinale` et `MatchTableau`) :** on a gardé ces deux classes distinctes car `PhaseFinale` gère l'arbre complet et la progression des tours, tandis que `MatchTableau` représente chaque case de l'arbre (qui peut être un `BYE`, en attente de joueurs ou contenir un vrai `Match` dès que les deux qualifiés sont connus).
 * **Sécurité, tables et exports :** `GestionAuth` et `Utilisateur` gèrent la connexion et les droits (`organisateur` ou `comite`) pour bloquer les actions réservées. `GestionTables` gère l'attribution et la libération des tables physiques, et `GestionExcel` centralise l'import/export Excel ainsi que la génération des feuilles de match.
 
-Ce diagramme fait le lien entre les exigences du cahier des charges (notamment les règles sur les poules, le classement, les égalités, les inscriptions/paiements et la phase finale), nos cas d'utilisation et notre schéma relationnel SQLite (en adaptant certains noms comme `__date_reception`, `__paye`, `__age_maximum`, `__frais` ou `__present` pour garder le même vocabulaire des deux côtés).
 
 
 # Schema relationnel BD
