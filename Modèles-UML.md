@@ -5,8 +5,7 @@
 # Diagramme de classe 
 
 
-
-<img width="1960" height="1512" alt="Diagramme de classe drawio" src="https://github.com/user-attachments/assets/14efac6e-0711-4236-b56c-fdcf8d960267" />
+![Diagramme de classe drawio](https://github.com/user-attachments/assets/14efac6e-0711-4236-b56c-fdcf8d960267)
 
 ### Justification du diagramme de classes
 
