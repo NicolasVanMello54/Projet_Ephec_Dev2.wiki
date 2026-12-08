@@ -10,7 +10,7 @@
 
 ### Justification du diagramme de classes
 
-Ce diagramme de classes représente la structure métier de notre application de gestion de tournoi de tennis de table pour le club *TTC Les Raquettes du Bois*[cite: 1, 19]. On a volontairement gardé l'interface graphique (`gui.py`), le point d'entrée (`main.py`) et les exceptions en dehors du diagramme afin de bien séparer la logique métier de l'affichage et de garder un modèle lisible[cite: 1, 2, 3, 19].
+Ce diagramme de classes représente la structure métier de notre application de gestion de tournoi de tennis de table pour le club *TTC Les Raquettes du Bois*. On a volontairement gardé l'interface graphique (`gui.py`), le point d'entrée (`main.py`) et les exceptions en dehors du diagramme afin de bien séparer la logique métier de l'affichage et de garder un modèle lisible.
 
 Voici nos principaux choix de conception par rapport au cahier des charges et à notre code :
 
