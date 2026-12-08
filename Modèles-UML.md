@@ -11,7 +11,7 @@
 
 # Schema relationnel BD
 **Ange**
-![Schema relationne](Schema_relationnel_BD2.svg)
+![Schema relationne](Schema_relationnel_BD3.svg)
 
 # Diagramme d'utilisation 
 **Sophie Mara**
