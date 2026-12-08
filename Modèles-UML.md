@@ -11,7 +11,7 @@
 
 # Diagramme de sequence (modèle 2 sequence) -> ne pas en tenir compte 
 **Ange**
-![Sequence](diagramme.svg)
+![Schema relationne](Schema_relationnel_BD.svg)
 
 # Diagramme d'utilisation 
 **Sophie Mara**
