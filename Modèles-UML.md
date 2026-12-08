@@ -9,7 +9,7 @@
 
 
 
-# Diagramme de sequence (modèle 2 sequence) -> ne pas en tenir compte 
+# Schema relationnel BD
 **Ange**
 ![Schema relationne](Schema_relationnel_BD.svg)
 
