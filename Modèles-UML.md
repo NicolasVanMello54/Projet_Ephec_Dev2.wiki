@@ -1,3 +1,9 @@
+### Use Case
+
+
+
+<img width="688" height="372" alt="usecase drawio" src="https://github.com/user-attachments/assets/8582f6ba-1ff0-4474-bc76-c57eea427e22" />
+
 ## Diagramme de séquence : recherche d'un joueur
 
 <img width="761" height="786" alt="Diagramme sans nom drawio" src="https://github.com/user-attachments/assets/17b1ee1e-c986-4f62-a1bd-3773b49ff428" />
