@@ -1,13 +1,14 @@
 # Use Case
 
-
+## Use Case — Gestion des matchs et résultats
+*Réalisé par Nicolas Van Mello*
 
 <img width="688" height="372" alt="usecase drawio" src="https://github.com/user-attachments/assets/8582f6ba-1ff0-4474-bc76-c57eea427e22" />
 
 ### Justification
 
 Ce diagramme couvre la gestion des matchs et des résultats. Le **Comité** peut encoder les scores, consulter les classements et exporter en Excel, tandis que l'**Organisateur** est le seul à pouvoir modifier un score déjà validé et générer la phase finale. Les vérifications internes (comme les règles de sets) ne sont pas affichées pour garder le schéma simple et lisible.
-Nicolas
+
 
 ## Diagramme de séquence : recherche d'un joueur
 
