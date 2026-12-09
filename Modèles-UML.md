@@ -3,6 +3,7 @@
 
 
 <img width="688" height="372" alt="usecase drawio" src="https://github.com/user-attachments/assets/8582f6ba-1ff0-4474-bc76-c57eea427e22" />
+Nicolas
 
 ## Diagramme de séquence : recherche d'un joueur
 
