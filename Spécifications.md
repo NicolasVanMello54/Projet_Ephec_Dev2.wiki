@@ -214,6 +214,61 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 ---
 
 
+### Fonction Joueur.montant_inscription
+
+**Signature :** def montant_inscription(self) -> int (propriété @property)
+
+**Pointeur vers la fonction :** https://github.com
+
+**Tableau des valeurs entrée/sortie**
+
+| Cas | Entrée (self) | État (self.tableau_demande) | Résultat attendu |
+| :--- | :--- | :--- | :--- |
+| Un seul tableau | Instance Joueur | "Debutants" | Renvoie 8 (8 € selon RM-17) |
+| Deux tableaux séparés par virgule | Instance Joueur | "Debutants, Doubles" | Renvoie 16 (2 × 8 € selon RM-17) |
+| Virgule avec espaces vides | Instance Joueur | "Simple, , Mixte" | Ignore l'élément vide et renvoie 16 |
+| Aucun tableau renseigné | Instance Joueur | "" ou None | Renvoie 0 |
+
+**Préconditions (PRE) :**
+- self est une instance valide de Joueur.
+- La constante TARIF_PAR_TABLEAU est définie à 8 (règle métier RM-17).
+- self.tableau_demande est soit vide/None, soit une chaîne de caractères contenant les noms de tableaux séparés par des virgules.
+
+**Postconditions (POST) :**
+- Renvoie un entier (int) positif ou nul égal à nombre_de_tableaux_valides * 8.
+- L'état interne de l'objet Joueur n'est pas modifié.
+
+---
+
+
+### Fonction GestionTables.attribuer_match
+
+**Signature :** def attribuer_match(self, numero: int, match: Match) -> None
+
+**Pointeur vers la fonction :** https://github.com
+
+**Tableau des valeurs entrée/sortie**
+
+| Cas | Entrée (numero, match) | État initial (self.__tables, joueurs) | Résultat attendu |
+| :--- | :--- | :--- | :--- |
+| Attribution valide | 3, match (non terminé) | Table 3 libre ; joueur1 et joueur2 en "Payé" | Associe match à la table 3 (table_est_libre(3) devient False) |
+| Joueur non payé (CA-04.1) | 3, match (non terminé) | Table 3 libre ; au moins un joueur en "Non payé" | Lève PaiementRequisError et laisse la table 3 libre |
+| Table inexistante | 99, match | Table 99 absente de self.__tables | Lève ValueError et ne modifie aucune table |
+| Table déjà occupée | 1, match2 | Table 1 déjà occupée par match1 | Lève ValueError et conserve match1 sur la table 1 |
+| Match déjà terminé | 2, match_fini | Table 2 libre ; match_fini.est_termine == True | Lève ValueError et laisse la table 2 libre |
+
+**Préconditions (PRE) :**
+- numero est un entier (int) correspondant à un numéro de table enregistré dans self.__tables.
+- match est une instance valide de Match non encore terminée (match.est_termine == False).
+- La table numero est libre (self.table_est_libre(numero) == True).
+- Les deux joueurs du match (match.joueur1 et match.joueur2) ont réglé leur inscription (statut_financier == "Payé").
+
+**Postconditions (POST) :**
+- Si toutes les préconditions sont respectées, self.__tables[numero] référence désormais match et table_est_libre(numero) renvoie False.
+- Si l'un des deux joueurs a le statut "Non payé", une exception PaiementRequisError est levée avec le montant dû et la table reste libre.
+- Si la table n'existe pas, est déjà occupée ou si le match est terminé, une exception ValueError est levée et l'état des tables reste inchangé.
+
+
 
 # SOPHIE : 
 
