@@ -44,3 +44,47 @@ Voici nos principaux choix de conception par rapport au cahier des charges et à
 
 
 ***
+
+### Diagramme Use Case — Mateo
+
+```mermaid
+flowchart LR
+    Orga(["👤 Organisateur"])
+    Comite(["👤 Comité"])
+
+    subgraph Systeme["Gestion financière et accès aux tables — TTC Les Raquettes du Bois"]
+        UC1(["EF-04.1 Consulter le statut financier et le montant dû (RM-17)"])
+        UC2(["EF-04.1 Valider le paiement d'un joueur le jour J"])
+        UC3(["EF-04.2 / CA-04.1 Attribuer une table à un match"])
+    end
+
+    Orga --- UC1
+    Orga --- UC2
+    Orga --- UC3
+
+    Comite --- UC1
+    Comite --- UC2
+    Comite --- UC3
+```
+
+**Justification des choix de conception (Diagramme Use Case) :**
+- **Deux acteurs identiques sur l'ensemble des cas d'utilisation** : conformément au cahier des charges, l'**Organisateur** et le **Comité** partagent les responsabilités d'accueil le jour J (vérification des inscriptions, encaissement et lancement des matchs sur les tables). Aucune restriction de rôle n'a donc été ajoutée sur ces trois actions, contrairement à la génération des poules.
+- **Découpage en trois cas d'utilisation distincts** : séparer la consultation du statut/montant (`EF-04.1`), la validation du paiement (`D-03`) et l'attribution de table (`EF-04.2`) reflète directement le déroulement réel à la table de marque le jour J.
+
+---
+
+### Fiche de Use Case détaillée — Mateo : Attribuer une table à un match (EF-04.2 / CA-04.1)
+
+| Rubrique | Description |
+| :--- | :--- |
+| **Titre** | Attribuer une table à un match (Auteur : Mateo) |
+| **Acteurs** | Organisateur, Comité |
+| **Objectif** | Placer un match sur une table libre tout en bloquant l'accès si au moins un joueur n'a pas réglé son inscription (`Non payé`). |
+| **Préconditions** | L'utilisateur est authentifié (`organisateur` ou `comite`), les joueurs sont chargés et les poules sont générées. |
+| **Déclencheur** | L'utilisateur saisit un numéro de table dans l'onglet *3. Matchs & Scores* et clique sur **Table**. |
+| **Scénario nominal** | 1. L'utilisateur entre un numéro de table valide et clique sur **Table**.<br>2. L'interface appelle `GestionTables.attribuer_match(numero, match)`.<br>3. Le système vérifie que la table existe, est libre et que le match n'est pas terminé.<br>4. Le système vérifie que `joueur1` et `joueur2` ont le statut `'Payé'`.<br>5. La table est associée au match et une confirmation s'affiche. |
+| **Scénario alternatif (CA-04.1)** | **À l'étape 4**, si l'un des deux joueurs est `'Non payé'` :<br>4a. `GestionTables` lève une exception `PaiementRequisError` avec le nom du joueur et le montant dû (`8 € / tableau`, règle RM-17).<br>4b. L'attribution est annulée (la table reste libre) et une fenêtre d'alerte bloque l'action.<br>4c. L'utilisateur encaisse le joueur dans l'onglet *1. Joueurs* (`valider_paiement()`), puis relance le scénario nominal. |
+| **Scénarios d'exception** | - Numéro de table non numérique, inexistant, déjà occupé ou match déjà terminé : `ValueError` levée et message d'erreur affiché. |
+| **Postconditions** | En cas de succès, la table passe à l'état occupé pour ce match. En cas d'échec, l'état des tables reste inchangé. |
+
+---
