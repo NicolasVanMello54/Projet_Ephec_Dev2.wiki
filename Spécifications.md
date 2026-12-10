@@ -185,6 +185,35 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
     - Aucune valeur de retour car pas de return dans la fonction
     - Effet de bord : Imprime dans la console le nom du vainqueur
 
+### Fonction `Joueur.__init__`
+
+**Signature :** `def __init__(self, nom: str, prenom: str, numero_de_licence: str, club: str, classement: str, date_naissance: str, tableau_demande: str, score: int = 0, statut_financier: str = "Non payé") -> None`
+
+**Pointeur vers la fonction :** https://github.com
+
+**Tableau des valeurs entrée/sortie**
+
+| Cas | Entrée (`tableau_demande`, `date_naissance`, `statut_financier`) | État initial | Résultat attendu |
+| :--- | :--- | :--- | :--- |
+| Joueur valide payé | `"Debutants"`, `"2000-05-15"`, `"Payé"` | Aucun (création) | Crée l'objet `Joueur` avec `statut_financier == "Payé"` |
+| Statut absent ou vide | `"Debutants"`, `"2000-05-15"`, `None` ou `""` | Aucun (création) | Crée l'objet `Joueur` avec `statut_financier == "Non payé"` par défaut |
+| Casse ou accent différent | `"Debutants"`, `"2000-05-15"`, `"  non paye "` | Aucun (création) | Normalise et stocke `statut_financier == "Non payé"` |
+| Statut financier invalide | `"Debutants"`, `"2000-05-15"`, `"En attente"` | Aucun (création) | Lève une erreur `ValueError` |
+| Âge insuffisant ou trop âgé pour Jeunes | `"Jeunes"`, `"2000-01-01"`, `"Payé"` | Aucun (création) | Lève une erreur `ValueError` |
+
+**Préconditions (PRE) :**
+- `nom`, `prenom`, `numero_de_licence`, `club`, `classement` et `tableau_demande` sont des chaînes de caractères (`str`) non vides.
+- `date_naissance` est une chaîne de caractères au format ISO `AAAA-MM-JJ` correspondant à un joueur âgé d'au moins 7 ans (et de moins de 15 ans si `tableau_demande` contient `"jeune"`).
+- `statut_financier` est soit `None`/chaîne vide, soit une chaîne équivalente (insensible à la casse et aux accents) à `"Payé"` ou `"Non payé"`.
+
+**Postconditions (POST) :**
+- Un nouvel objet `Joueur` est initialisé en mémoire avec ses attributs privés renseignés.
+- `self.statut_financier` vaut strictement `"Payé"` ou `"Non payé"` (avec `"Non payé"` par défaut si non renseigné).
+- Si le statut financier est invalide ou si les règles d'âge ne sont pas respectées, une erreur `ValueError` est levée et l'objet n'est pas créé.
+
+---
+
+
 
 # SOPHIE : 
 
