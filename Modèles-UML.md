@@ -42,30 +42,13 @@ Voici nos principaux choix de conception par rapport au cahier des charges et à
 
 ***
 
-
 ***
 
 ### Diagramme Use Case — Mateo
 
-```mermaid
-flowchart LR
-    Orga(["👤 Organisateur"])
-    Comite(["👤 Comité"])
+<img width="460" height="350" alt="Capture d&#39;écran 2026-12-10 034558" src="https://github.com/user-attachments/assets/1ea5bc53-2ce2-45cc-8c9e-5400fe0a5b1b" />
 
-    subgraph Systeme["Gestion financière et accès aux tables — TTC Les Raquettes du Bois"]
-        UC1(["EF-04.1 Consulter le statut financier et le montant dû (RM-17)"])
-        UC2(["EF-04.1 Valider le paiement d'un joueur le jour J"])
-        UC3(["EF-04.2 / CA-04.1 Attribuer une table à un match"])
-    end
 
-    Orga --- UC1
-    Orga --- UC2
-    Orga --- UC3
-
-    Comite --- UC1
-    Comite --- UC2
-    Comite --- UC3
-```
 
 **Justification des choix de conception (Diagramme Use Case) :**
 - **Deux acteurs identiques sur l'ensemble des cas d'utilisation** : conformément au cahier des charges, l'**Organisateur** et le **Comité** partagent les responsabilités d'accueil le jour J (vérification des inscriptions, encaissement et lancement des matchs sur les tables). Aucune restriction de rôle n'a donc été ajoutée sur ces trois actions, contrairement à la génération des poules.
