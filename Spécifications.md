@@ -189,7 +189,7 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 
 **Signature :** def __init__(self, nom: str, prenom: str, numero_de_licence: str, club: str, classement: str, date_naissance: str, tableau_demande: str, score: int = 0, statut_financier: str = "Non payé") -> None
 
-**Pointeur vers la fonction :** https://github.com
+**Pointeur vers la fonction :** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/Mateo/statut-financier/libs/joueur.py#L15
 
 **Tableau des valeurs entrée/sortie**
 
@@ -218,7 +218,7 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 
 **Signature :** def montant_inscription(self) -> int (propriété @property)
 
-**Pointeur vers la fonction :** https://github.com
+**Pointeur vers la fonction :** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/Mateo/statut-financier/libs/joueur.py#L95
 
 **Tableau des valeurs entrée/sortie**
 
@@ -245,7 +245,7 @@ generate_groups(input_file: str, output_file_path: str, group_length: int = 3) -
 
 **Signature :** def attribuer_match(self, numero: int, match: Match) -> None
 
-**Pointeur vers la fonction :** https://github.com
+**Pointeur vers la fonction :** https://github.com/NicolasVanMello54/Projet_Ephec_Dev2/blob/Mateo/statut-financier/libs/gestion_tables.py#L15
 
 **Tableau des valeurs entrée/sortie**
 
