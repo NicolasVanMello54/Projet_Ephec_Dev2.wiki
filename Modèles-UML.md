@@ -80,37 +80,8 @@ Voici nos principaux choix de conception par rapport au cahier des charges et à
 
 ### Diagramme de séquence — Mateo (Scénario CA-04.1 : blocage puis régularisation)
 
-```mermaid
-sequenceDiagram
-    actor Utilisateur as Organisateur / Comité
-    participant GUI as InterfaceTournoi (gui.py)
-    participant GT as GestionTables
-    participant Match as Match
-    participant J as Joueur (Non payé)
+<img width="500" height="405" alt="Capture d&#39;écran 2026-12-10 035100" src="https://github.com/user-attachments/assets/9b768623-9869-4780-be4a-d8e521214812" />
 
-    Utilisateur->>GUI: Saisit table 3 et clique sur "Table"
-    GUI->>GT: attribuer_match(3, match)
-    GT->>GT: Vérifie table libre & match non terminé
-    GT->>Match: Récupère joueur1 et joueur2
-    GT->>J: Lit statut_financier et montant_inscription (RM-17)
-    J-->>GT: "Non payé", 8 €
-    GT-->>GUI: raise PaiementRequisError("Attribution bloquée...")
-    GUI-->>Utilisateur: Alerte : joueur 'Non payé' (8 € à régler)
-
-    Note over Utilisateur,J: Régularisation à l'accueil (EF-04.1)
-    Utilisateur->>GUI: Saisit licence et clique sur "Valider paiement"
-    GUI->>J: valider_paiement()
-    J-->>GUI: statut_financier = "Payé"
-    GUI-->>Utilisateur: Confirmation paiement validé
-
-    Note over Utilisateur,GT: Nouvelle tentative d'attribution
-    Utilisateur->>GUI: Clique à nouveau sur "Table" (table 3)
-    GUI->>GT: attribuer_match(3, match)
-    GT->>J: Vérifie statut_financier
-    J-->>GT: "Payé"
-    GT-->>GUI: Table 3 attribuée au match
-    GUI-->>Utilisateur: Confirmation : Match placé sur la table 3
-```
 
 **Justification des choix de conception (Diagramme de séquence) :**
 - **Centralisation du contrôle métier dans `GestionTables.attribuer_match`** : plutôt que de vérifier le statut financier dans l'interface graphique (`gui.py`), la règle **CA-04.1** est placée directement dans la couche métier (`libs/gestion_tables.py`). Cela garantit qu'aucune table ne peut être attribuée à un joueur `'Non payé'`, même en dehors de l'interface graphique (par exemple lors des tests unitaires).
