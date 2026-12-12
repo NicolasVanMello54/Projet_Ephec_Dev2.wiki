@@ -1,33 +1,31 @@
-# Documentation de Conception — Gestion de Tournoi de Tennis de Table
+# Use Case
 
----
-
-## 1. Diagrammes de Cas d'Utilisation (Use Cases)
-
-### Gestion des matchs et résultats — *Nicolas Van Mello*
+## Gestion des matchs et résultats — *Nicolas Van Mello*
 
 <img width="688" height="372" alt="usecase drawio" src="https://github.com/user-attachments/assets/8582f6ba-1ff0-4474-bc76-c57eea427e22" />
 
-**Justification :**
+### Justification
+
 Ce diagramme couvre la gestion des matchs et des résultats. Le **Comité** peut encoder les scores, consulter les classements et exporter en Excel, tandis que l'**Organisateur** est le seul à pouvoir modifier un score déjà validé et générer la phase finale. Les vérifications internes (comme les règles de sets) ne sont pas affichées pour garder le schéma simple et lisible.
 
 ---
 
-### Diagramme d'utilisation — *Sophie Mara*
+## Diagramme d'utilisation — *Sophie Mara*
 
 ![Mon texte alternatif](diagramme1.svg)
 
 ---
 
-### Gestion de l'accueil, des paiements et des tables — *Mateo*
+## Gestion de l'accueil, des paiements et des tables — *Mateo*
 
 <img width="460" height="350" alt="Capture d'écran 2026-12-10 034558" src="https://github.com/user-attachments/assets/1ea5bc53-2ce2-45cc-8c9e-5400fe0a5b1b" />
 
-**Justification des choix de conception :**
+### Justification des choix de conception
+
 - **Deux acteurs identiques sur l'ensemble des cas d'utilisation** : conformément au cahier des charges, l'**Organisateur** et le **Comité** partagent les responsabilités d'accueil le jour J (vérification des inscriptions, encaissement et lancement des matchs sur les tables). Aucune restriction de rôle n'a donc été ajoutée sur ces trois actions, contrairement à la génération des poules.
 - **Découpage en trois cas d'utilisation distincts** : séparer la consultation du statut/montant (`EF-04.1`), la validation du paiement (`D-03`) et l'attribution de table (`EF-04.2`) reflète directement le déroulement réel à la table de marque le jour J.
 
-#### Fiche de Use Case détaillée : Attribuer une table à un match (`EF-04.2` / `CA-04.1`) — *Mateo*
+### Fiche de Use Case détaillée : Attribuer une table à un match (`EF-04.2` / `CA-04.1`) — *Mateo*
 
 | Rubrique | Description |
 | :--- | :--- |
@@ -43,33 +41,36 @@ Ce diagramme couvre la gestion des matchs et des résultats. Le **Comité** peut
 
 ---
 
-## 2. Diagrammes de Séquence
+# Diagrammes de séquence
 
-### Recherche d'un joueur — *Nicolas Van Mello*
+## Recherche d'un joueur — *Nicolas Van Mello*
 
 <img width="761" height="786" alt="Diagramme sans nom drawio" src="https://github.com/user-attachments/assets/17b1ee1e-c986-4f62-a1bd-3773b49ff428" />
 
 ---
 
-### Attribution d'une table : blocage financier puis régularisation (`CA-04.1`) — *Mateo*
+## Attribution d'une table : blocage financier puis régularisation (`CA-04.1`) — *Mateo*
 
 <img width="500" height="405" alt="Capture d'écran 2026-12-10 035100" src="https://github.com/user-attachments/assets/9b768623-9869-4780-be4a-d8e521214812" />
 
-**Justification des choix de conception :**
+### Justification des choix de conception
+
 - **Centralisation du contrôle métier dans `GestionTables.attribuer_match`** : plutôt que de vérifier le statut financier dans l'interface graphique (`gui.py`), la règle **CA-04.1** est placée directement dans la couche métier (`libs/gestion_tables.py`). Cela garantit qu'aucune table ne peut être attribuée à un joueur `'Non payé'`, même en dehors de l'interface graphique (par exemple lors des tests unitaires).
 - **Utilisation d'une exception dédiée (`PaiementRequisError`)** : lever une exception métier distincte de `ValueError` permet à `gui.py` de différencier une simple erreur de saisie (numéro de table invalide) d'un blocage financier nécessitant une alerte spécifique à l'accueil.
 - **Encapsulation des données financières dans `Joueur`** : le statut (`__statut_financier`) est protégé en écriture et ne peut passer à `'Payé'` que via `valider_paiement()`, tandis que `montant_inscription` calcule dynamiquement le tarif (`8 € × nombre de tableaux`, **RM-17**) sans risque d'incohérence.
 
 ---
 
-## 3. Diagramme de Classes
+# Diagramme de classes
 
 ![Diagramme de classe drawio](https://github.com/user-attachments/assets/14efac6e-0711-4236-b56c-fdcf8d960267)
 
-**Justification des choix de conception :**
+### Justification du diagramme de classes
+
 Ce diagramme de classes représente la structure métier de notre application de gestion de tournoi de tennis de table pour le club *TTC Les Raquettes du Bois*. On a volontairement gardé l'interface graphique (`gui.py`), le point d'entrée (`main.py`) et les exceptions en dehors du diagramme afin de bien séparer la logique métier de l'affichage et de garder un modèle lisible.
 
 Voici nos principaux choix de conception par rapport au cahier des charges et à notre code :
+
 - **Structuration du tournoi en `Tableau` et `Inscription` :** dans nos premières versions, `Tournoi` gérait directement les poules et la phase finale, et `Joueur` n'avait qu'un seul champ texte pour le tableau demandé. Comme le tournoi comporte quatre catégories (*Jeunes*, *Débutants*, *Intermédiaires*, *Confirmés*) avec leurs conditions d'âge/classement et leurs propres poules/phases finales, on a introduit la classe `Tableau`. La classe d'association `Inscription` relie un `Joueur` (maximum 2 tableaux) à un `Tableau` pour suivre la date de réception, le paiement et un éventuel abandon propre à ce tableau.
 - **Gestion des matchs, des sets et des abandons :** `Match` valide les sets (11 points avec 2 points d'écart, 3 sets gagnants) et gère les forfaits ponctuels. Pour l'abandon en cours de poule, on a placé `declarer_abandon()` dans `Poule` plutôt que dans `Match`, car il faut regarder l'ensemble des matchs du joueur dans la poule pour savoir s'il a joué au moins la moitié de ses rencontres (sinon ses résultats sont annulés, sinon ses matchs restants passent en forfait). On a aussi gardé `effectuer_tirage_au_sort()` sur `Poule` pour couvrir le dernier cas de départage en cas d'égalité parfaite.
 - **Phase finale (`PhaseFinale` et `MatchTableau`) :** on a gardé ces deux classes distinctes car `PhaseFinale` gère l'arbre complet et la progression des tours, tandis que `MatchTableau` représente chaque case de l'arbre (qui peut être un `BYE`, en attente de joueurs ou contenir un vrai `Match` dès que les deux qualifiés sont connus).
@@ -77,8 +78,8 @@ Voici nos principaux choix de conception par rapport au cahier des charges et à
 
 ---
 
-## 4. Schéma Relationnel de la Base de Données
+# Schéma relationnel BD
 
-### Modèle relationnel — *Ange*
+## Modèle relationnel — *Ange*
 
 ![Schema relationne](Schema_relationnel_BD3.svg)
